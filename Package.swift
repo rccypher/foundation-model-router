@@ -36,12 +36,28 @@ let package = Package(
         .library(
             name: "Memory",
             targets: ["Memory"]
+        ),
+        .library(
+            name: "Network",
+            targets: ["Network"]
+        ),
+        .library(
+            name: "Session",
+            targets: ["Session"]
+        ),
+        .library(
+            name: "Email",
+            targets: ["Email"]
         )
     ],
     dependencies: [
-        // AnyLanguageModel package for unified model abstraction
-        // Uncomment when ready to integrate:
-        // .package(url: "https://github.com/mattt/AnyLanguageModel", branch: "main")
+        // Phase 1: AnyLanguageModel package for unified model abstraction
+        // .package(url: "https://github.com/mattt/AnyLanguageModel", branch: "main"),
+
+        // Phase 2: Vector search and persistent storage
+        .package(url: "https://github.com/rryam/VecturaKit.git", .exact("1.0.0")),
+        .package(url: "https://github.com/groue/GRDB.swift.git", from: "6.0.0"),
+        // SQLCipher integrated via GRDB
     ],
     targets: [
         .target(
@@ -71,9 +87,26 @@ let package = Package(
         ),
         .target(
             name: "Memory",
-            dependencies: ["Models"],
+            dependencies: ["Models", "Providers", "GRDB", "VecturaKit"],
             path: "Sources/Memory"
         ),
+        .target(
+            name: "Network",
+            dependencies: ["Models"],
+            path: "Sources/Network"
+        ),
+        .target(
+            name: "Session",
+            dependencies: ["Models", "Memory", "Network"],
+            path: "Sources/Session"
+        ),
+        .target(
+            name: "Email",
+            dependencies: ["Models", "Memory"],
+            path: "Sources/Email"
+        ),
+
+        // Test targets
         .testTarget(
             name: "RouterTests",
             dependencies: ["Router", "Models"],
@@ -83,6 +116,31 @@ let package = Package(
             name: "ProvidersTests",
             dependencies: ["Providers", "Models", "API"],
             path: "Tests/ProvidersTests"
+        ),
+        .testTarget(
+            name: "MemoryTests",
+            dependencies: ["Memory", "Models", "GRDB"],
+            path: "Tests/MemoryTests"
+        ),
+        .testTarget(
+            name: "OverlayTests",
+            dependencies: ["Overlay", "Providers"],
+            path: "Tests/OverlayTests"
+        ),
+        .testTarget(
+            name: "EmailTests",
+            dependencies: ["Email", "Models"],
+            path: "Tests/EmailTests"
+        ),
+        .testTarget(
+            name: "SessionTests",
+            dependencies: ["Session", "Memory"],
+            path: "Tests/SessionTests"
+        ),
+        .testTarget(
+            name: "IntegrationTests",
+            dependencies: ["Overlay", "Memory", "Email", "Session", "Router", "Providers"],
+            path: "Tests/IntegrationTests"
         )
     ]
 )
