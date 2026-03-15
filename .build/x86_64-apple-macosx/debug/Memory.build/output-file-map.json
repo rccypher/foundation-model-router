@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/master.swiftdeps"
+  },
+  "/Users/jemunos/Documents/foundation model router/Sources/Memory/ContextInjector.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/ContextInjector.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/ContextInjector.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/ContextInjector~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/ContextInjector.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/ContextInjector.dia"
+  }
+}

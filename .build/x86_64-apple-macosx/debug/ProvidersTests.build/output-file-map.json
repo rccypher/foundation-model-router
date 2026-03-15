@@ -1,0 +1,40 @@
+{
+  "": {
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/master.swiftdeps"
+  },
+  "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/APIClientTests.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/APIClientTests.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/APIClientTests.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/APIClientTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/APIClientTests.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/APIClientTests.dia"
+  },
+  "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/MockProvider.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/MockProvider.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/MockProvider.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/MockProvider~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/MockProvider.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/MockProvider.dia"
+  },
+  "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ModelConfigurationTests.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ModelConfigurationTests.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ModelConfigurationTests.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ModelConfigurationTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ModelConfigurationTests.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ModelConfigurationTests.dia"
+  },
+  "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ProviderFactoryTests.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ProviderFactoryTests.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ProviderFactoryTests.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ProviderFactoryTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ProviderFactoryTests.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ProviderFactoryTests.dia"
+  },
+  "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/TokenCounterTests.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/TokenCounterTests.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/TokenCounterTests.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/TokenCounterTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/TokenCounterTests.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/TokenCounterTests.dia"
+  }
+}

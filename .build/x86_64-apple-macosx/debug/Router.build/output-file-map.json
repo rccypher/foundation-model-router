@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/master.swiftdeps"
+  },
+  "/Users/jemunos/Documents/foundation model router/Sources/Router/ComplexityEvaluator.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ComplexityEvaluator.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ComplexityEvaluator.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ComplexityEvaluator~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ComplexityEvaluator.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ComplexityEvaluator.dia"
+  },
+  "/Users/jemunos/Documents/foundation model router/Sources/Router/ModelRouter.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ModelRouter.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ModelRouter.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ModelRouter~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ModelRouter.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ModelRouter.dia"
+  }
+}

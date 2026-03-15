@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/master.swiftdeps"
+  },
+  "/Users/jemunos/Documents/foundation model router/Sources/API/APIClient.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/APIClient.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/APIClient.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/APIClient~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/APIClient.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/APIClient.dia"
+  }
+}

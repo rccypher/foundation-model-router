@@ -1,0 +1,26 @@
+{
+  "": {
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/master.swiftdeps"
+  },
+  "/Users/jemunos/Documents/foundation model router/Sources/Providers/AnthropicProvider.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/AnthropicProvider.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/AnthropicProvider.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/AnthropicProvider~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/AnthropicProvider.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/AnthropicProvider.dia"
+  },
+  "/Users/jemunos/Documents/foundation model router/Sources/Providers/FoundationModelsProvider.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/FoundationModelsProvider.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/FoundationModelsProvider.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/FoundationModelsProvider~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/FoundationModelsProvider.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/FoundationModelsProvider.dia"
+  },
+  "/Users/jemunos/Documents/foundation model router/Sources/Providers/ProviderFactory.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/ProviderFactory.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/ProviderFactory.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/ProviderFactory~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/ProviderFactory.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/ProviderFactory.dia"
+  }
+}

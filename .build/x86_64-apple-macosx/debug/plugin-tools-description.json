@@ -1,0 +1,1815 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.xctest/Contents/MacOS/FoundationModelRouterPackageTests",
+      "packagePath" : "/Users/jemunos/Documents/foundation model router",
+      "productName" : "FoundationModelRouterPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.API-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/API/APIClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Providers.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "API",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/API.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/APIClient.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/include/API-Swift.h",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/APIClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/API.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/Sources/API/APIClient.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.FoundationModelRouterPackageTests-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/RouterTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/ProvidersTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "FoundationModelRouterPackageTests",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/FoundationModelRouterPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/include/FoundationModelRouterPackageTests-Swift.h",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/FoundationModelRouterPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.Memory-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Memory/ContextInjector.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "Memory",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Memory.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/ContextInjector.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/include/Memory-Swift.h",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/ContextInjector.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Memory.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/Sources/Memory/ContextInjector.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.Models-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/AnyLanguageModelAdapter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelConfiguration.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelTier.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelTierConfig.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/RoutingDecision.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/TokenCounter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "Models",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/AnyLanguageModelAdapter.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelConfiguration.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelTier.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelTierConfig.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/RoutingDecision.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/TokenCounter.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/include/Models-Swift.h",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/AnyLanguageModelAdapter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelConfiguration.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelTier.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelTierConfig.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/RoutingDecision.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/TokenCounter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/Sources/Models/AnyLanguageModelAdapter.swift",
+        "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelConfiguration.swift",
+        "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelTier.swift",
+        "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelTierConfig.swift",
+        "/Users/jemunos/Documents/foundation model router/Sources/Models/RoutingDecision.swift",
+        "/Users/jemunos/Documents/foundation model router/Sources/Models/TokenCounter.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.Overlay-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Overlay/ResponseStreamer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "Overlay",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Overlay.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/ResponseStreamer.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/include/Overlay-Swift.h",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/ResponseStreamer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Overlay.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/Sources/Overlay/ResponseStreamer.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.Providers-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Providers/AnthropicProvider.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Providers/FoundationModelsProvider.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Providers/ProviderFactory.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "Providers",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Providers.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/AnthropicProvider.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/FoundationModelsProvider.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/ProviderFactory.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/include/Providers-Swift.h",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/AnthropicProvider.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/FoundationModelsProvider.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/ProviderFactory.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Providers.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/Sources/Providers/AnthropicProvider.swift",
+        "/Users/jemunos/Documents/foundation model router/Sources/Providers/FoundationModelsProvider.swift",
+        "/Users/jemunos/Documents/foundation model router/Sources/Providers/ProviderFactory.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.ProvidersTests-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/APIClientTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/MockProvider.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ModelConfigurationTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ProviderFactoryTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/TokenCounterTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Providers.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/API.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "ProvidersTests",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/ProvidersTests.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/APIClientTests.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/MockProvider.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ModelConfigurationTests.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ProviderFactoryTests.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/TokenCounterTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/APIClientTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/MockProvider.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ModelConfigurationTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ProviderFactoryTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/TokenCounterTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/ProvidersTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/APIClientTests.swift",
+        "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/MockProvider.swift",
+        "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ModelConfigurationTests.swift",
+        "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ProviderFactoryTests.swift",
+        "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/TokenCounterTests.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.Router-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Router/ComplexityEvaluator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Router/ModelRouter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "Router",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Router.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ComplexityEvaluator.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ModelRouter.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/include/Router-Swift.h",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ComplexityEvaluator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ModelRouter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Router.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/Sources/Router/ComplexityEvaluator.swift",
+        "/Users/jemunos/Documents/foundation model router/Sources/Router/ModelRouter.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RouterTests-x86_64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/sources",
+      "importPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ComplexityEvaluatorTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ModelRouterTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Router.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/Models.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RouterTests",
+      "moduleOutputPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/RouterTests.swiftmodule",
+      "objects" : [
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ComplexityEvaluatorTests.swift.o",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ModelRouterTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "foundation_model_router"
+      ],
+      "outputFileMapPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ComplexityEvaluatorTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ModelRouterTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules/RouterTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ComplexityEvaluatorTests.swift",
+        "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ModelRouterTests.swift"
+      ],
+      "tempsPath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "API" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "API",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/Sources/API/APIClient.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/include/API-Swift.h",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "FoundationModelRouterPackageTests" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "FoundationModelRouterPackageTests",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/include/FoundationModelRouterPackageTests-Swift.h",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "Memory" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "Memory",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/Sources/Memory/ContextInjector.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/include/Memory-Swift.h",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "Models" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "Models",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/Sources/Models/AnyLanguageModelAdapter.swift",
+      "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelConfiguration.swift",
+      "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelTier.swift",
+      "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelTierConfig.swift",
+      "/Users/jemunos/Documents/foundation model router/Sources/Models/RoutingDecision.swift",
+      "/Users/jemunos/Documents/foundation model router/Sources/Models/TokenCounter.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/include/Models-Swift.h",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "Overlay" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "Overlay",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/Sources/Overlay/ResponseStreamer.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/include/Overlay-Swift.h",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "Providers" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "Providers",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/Sources/Providers/AnthropicProvider.swift",
+      "/Users/jemunos/Documents/foundation model router/Sources/Providers/FoundationModelsProvider.swift",
+      "/Users/jemunos/Documents/foundation model router/Sources/Providers/ProviderFactory.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/include/Providers-Swift.h",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "ProvidersTests" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "ProvidersTests",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/APIClientTests.swift",
+      "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/MockProvider.swift",
+      "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ModelConfigurationTests.swift",
+      "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ProviderFactoryTests.swift",
+      "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/TokenCounterTests.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "Router" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "Router",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/Sources/Router/ComplexityEvaluator.swift",
+      "/Users/jemunos/Documents/foundation model router/Sources/Router/ModelRouter.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/include/Router-Swift.h",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "RouterTests" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "RouterTests",
+      "-package-name",
+      "foundation_model_router",
+      "-c",
+      "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ComplexityEvaluatorTests.swift",
+      "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ModelRouterTests.swift",
+      "-I",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "foundation_model_router",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "API" : [
+      "Providers",
+      "Models"
+    ],
+    "FoundationModelRouterPackageTests" : [
+      "ProvidersTests",
+      "API",
+      "Providers",
+      "RouterTests",
+      "Router",
+      "Models"
+    ],
+    "Memory" : [
+      "Models"
+    ],
+    "Models" : [
+
+    ],
+    "Overlay" : [
+      "Models"
+    ],
+    "Providers" : [
+      "Models"
+    ],
+    "ProvidersTests" : [
+      "API",
+      "Providers",
+      "Models"
+    ],
+    "Router" : [
+      "Models"
+    ],
+    "RouterTests" : [
+      "Router",
+      "Models"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/API/APIClient.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/APIClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/AnyLanguageModelAdapter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelConfiguration.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelTier.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/ModelTierConfig.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/RoutingDecision.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/TokenCounter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/AnthropicProvider.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/FoundationModelsProvider.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/ProviderFactory.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/APIClientTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/MockProvider.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ModelConfigurationTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/ProviderFactoryTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/TokenCounterTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ComplexityEvaluator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/ModelRouter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ComplexityEvaluatorTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ModelRouterTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/FoundationModelRouterPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Memory/ContextInjector.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Memory.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/AnyLanguageModelAdapter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelConfiguration.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelTier.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/ModelTierConfig.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/RoutingDecision.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Models/TokenCounter.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Models.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Overlay/ResponseStreamer.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Providers/AnthropicProvider.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Providers/FoundationModelsProvider.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Providers/ProviderFactory.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Providers.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/APIClientTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/MockProvider.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ModelConfigurationTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/ProviderFactoryTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/ProvidersTests/TokenCounterTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/ProvidersTests.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Router/ComplexityEvaluator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Sources/Router/ModelRouter.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Router.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ComplexityEvaluatorTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ModelRouterTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/sources"
+    },
+    "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}

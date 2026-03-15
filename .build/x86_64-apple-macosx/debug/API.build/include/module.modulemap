@@ -1,0 +1,3 @@
+module API {
+    header "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/API.build/include/API-Swift.h"
+}

@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/master.swiftdeps"
+  },
+  "/Users/jemunos/Documents/foundation model router/Sources/Overlay/ResponseStreamer.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/ResponseStreamer.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/ResponseStreamer.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/ResponseStreamer~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/ResponseStreamer.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/Overlay.build/ResponseStreamer.dia"
+  }
+}

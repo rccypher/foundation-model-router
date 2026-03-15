@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/master.swiftdeps"
+  },
+  "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ComplexityEvaluatorTests.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ComplexityEvaluatorTests.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ComplexityEvaluatorTests.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ComplexityEvaluatorTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ComplexityEvaluatorTests.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ComplexityEvaluatorTests.dia"
+  },
+  "/Users/jemunos/Documents/foundation model router/Tests/RouterTests/ModelRouterTests.swift": {
+    "dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ModelRouterTests.d",
+    "object": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ModelRouterTests.swift.o",
+    "swiftmodule": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ModelRouterTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ModelRouterTests.swiftdeps",
+    "diagnostics": "/Users/jemunos/Documents/foundation model router/.build/x86_64-apple-macosx/debug/RouterTests.build/ModelRouterTests.dia"
+  }
+}
