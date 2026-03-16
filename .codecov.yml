@@ -1,0 +1,42 @@
+codecov:
+  require_ci_to_pass: yes
+  precision: 2
+  round: down
+  layout: "reach,diff,flags,tree"
+  show_contextual_flags: yes
+
+coverage:
+  precision: 2
+  round: down
+  range: "75...100"
+
+project:
+  default:
+    target: 85
+    threshold: 5
+    patch:
+      target: 80
+      threshold: 5
+
+flags:
+  unittests:
+    carryforward: yes
+    paths:
+      - Tests/
+
+ignore:
+  - "Tests/.*"
+  - ".build"
+  - ".swiftpm"
+
+comment:
+  layout: "reach, diff, flags, tree"
+  behavior: default
+  require_changes: false
+  require_base: no
+  require_head: yes
+  delete_outdated: false
+  skip_ci: []
+
+github:
+  require_ci_to_pass: yes

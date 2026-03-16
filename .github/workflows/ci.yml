@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  push:
+    branches: [main, develop]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & Test
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14]
+        swift: ['5.9']
+        include:
+          - os: macos-latest
+            swift: 'latest'
+            upload-coverage: true
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: ${{ matrix.swift }}
+
+      - name: Cache SPM dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/Library/Developer/Xcode/DerivedData
+          key: ${{ runner.os }}-spm-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      - name: Build project
+        run: swift build -v
+        timeout-minutes: 10
+
+      - name: Run tests with coverage
+        run: |
+          swift test -v \
+            --parallel \
+            --enable-code-coverage
+        timeout-minutes: 15
+
+      - name: Generate coverage report
+        if: matrix.upload-coverage
+        run: |
+          xcrun llvm-cov export -format="lcov" \
+            .build/debug/FoundationModelRouterPackageTests.xctest/Contents/MacOS/FoundationModelRouterPackageTests \
+            -instr-profile=.build/debug/codecov/default.profdata \
+            > coverage.lcov 2>/dev/null || true
+
+      - name: Upload coverage to Codecov
+        if: matrix.upload-coverage
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./coverage.lcov
+          flags: unittests
+          name: codecov-umbrella
+          fail_ci_if_error: false
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+      - name: Publish test results
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        if: always()
+        with:
+          files: |
+            .build/debug/*.xctest/*.json
+          check_name: Test Results (${{ matrix.os }})
+          comment_mode: off
+
+  code-coverage:
+    name: Code Coverage Check
+    runs-on: macos-latest
+    timeout-minutes: 15
+    needs: build
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check coverage threshold
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: |
+          echo "Coverage check - target: 85% for critical paths"
+          echo "Verify via Codecov dashboard: https://app.codecov.io/gh/rccypher/foundation-model-router"

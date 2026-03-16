@@ -1,0 +1,76 @@
+# Code ownership configuration
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for repository
+* @rccypher
+
+# Router module
+Sources/Router/ @rccypher
+Tests/RouterTests/ @rccypher
+
+# Models module
+Sources/Models/ @rccypher
+Tests/Models/ @rccypher
+
+# Providers module
+Sources/Providers/ @rccypher
+Tests/ProvidersTests/ @rccypher
+
+# API module
+Sources/API/ @rccypher
+Tests/APITests/ @rccypher
+
+# Overlay module
+Sources/Overlay/ @rccypher
+Tests/OverlayTests/ @rccypher
+
+# Memory module (database/storage)
+Sources/Memory/ @rccypher
+Tests/MemoryTests/ @rccypher
+
+# Network monitoring module
+Sources/NetworkMonitoring/ @rccypher
+Tests/NetworkTests/ @rccypher
+
+# Session management
+Sources/Session/ @rccypher
+Tests/SessionTests/ @rccypher
+
+# Email integration
+Sources/Email/ @rccypher
+Tests/EmailTests/ @rccypher
+
+# Application entry point
+Sources/App/ @rccypher
+
+# Integration tests
+Tests/IntegrationTests/ @rccypher
+
+# Performance tests
+Tests/PerformanceTests/ @rccypher
+
+# Test utilities
+Tests/Shared/ @rccypher
+
+# CI/CD configuration
+.github/ @rccypher
+.github/workflows/ @rccypher
+
+# Dependency configuration
+Package.swift @rccypher
+Package.resolved @rccypher
+
+# Docker configuration
+Dockerfile* @rccypher
+docker-compose.yml @rccypher
+Docker/ @rccypher
+
+# Code quality configuration
+.swiftlint.yml @rccypher
+.swiftformat @rccypher
+.codecov.yml @rccypher
+
+# Project documentation
+README.md @rccypher
+ARCHITECTURE/ @rccypher
+docs/ @rccypher

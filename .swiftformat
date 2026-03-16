@@ -1,0 +1,83 @@
+# SwiftFormat configuration
+# https://github.com/nicklockwood/SwiftFormat
+
+# Swift version
+--swiftversion 5.9
+
+# Formatting options
+--indent 4
+--maxwidth 120
+--tabwidth 4
+--useTabs false
+
+# Rules to enable
+--enable \
+  emptyBraces, \
+  isEmpty, \
+  redundantParens, \
+  sortedImports, \
+  spacingAroundBraces, \
+  linebreaks, \
+  propertyType, \
+  redundantSelf, \
+  wrapEnumCases, \
+  wrapMultilineConditionalAssignment, \
+  markTypes, \
+  docComments, \
+  trailingClosures, \
+  strongOutlets, \
+  typeSugar, \
+  redundantFileprivate, \
+  redundantRawValues
+
+# Rules to disable
+--disable \
+  andOperator, \
+  blankLinesAroundMark, \
+  blankLinesBetweenScopes, \
+  blankLinesAtEndOfScope, \
+  blankLinesAtStartOfScope, \
+  blockComments, \
+  braceOnNextLine, \
+  consecutiveBlankLines, \
+  conditionalAssignmentWithLogicalOperatorPassing, \
+  hoistPatternLet, \
+  indent, \
+  initCoderUnavailable, \
+  numberFormatting, \
+  prefixedGlobalConstants, \
+  redundantBreak, \
+  redundantInit, \
+  redundantLet, \
+  spaceAroundOperators, \
+  spaceAroundParens, \
+  spaceInsideBraces, \
+  unusedArguments, \
+  wrapAttributes
+
+# Empty line rules
+--emptybraces no-space
+--linebreaks lf
+
+# Exclude paths
+--exclude .build,.swiftpm,Pods,Carthage
+
+# Include paths
+--include Sources,Tests
+
+# Function attribute wrapping
+--funcargs prev-line
+--typeatts preserve
+
+# Brace style
+--allmans false
+--xcodeindentation false
+
+# Line breaking
+--ranges no-space
+--comments indent
+--enumcase indent
+--ifdef indent
+
+# Verbose output
+--verbose

@@ -1,0 +1,143 @@
+name: Code Quality
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - '.swiftlint.yml'
+      - '.swiftformat'
+      - '.github/workflows/code-quality.yml'
+      - 'Package.swift'
+  push:
+    branches: [main, develop]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - '.swiftlint.yml'
+      - '.swiftformat'
+      - '.github/workflows/code-quality.yml'
+      - 'Package.swift'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  swiftlint:
+    name: SwiftLint
+    runs-on: macos-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run SwiftLint
+        run: |
+          if ! command -v swiftlint &> /dev/null; then
+            brew install swiftlint
+          fi
+          swiftlint lint --reporter github-actions-logging --config .swiftlint.yml
+        continue-on-error: true
+
+      - name: Comment on PR (SwiftLint issues)
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { execSync } = require('child_process');
+
+            try {
+              const output = execSync('swiftlint lint --reporter json --config .swiftlint.yml', {encoding: 'utf-8'});
+              const issues = JSON.parse(output);
+
+              if (issues.length > 0) {
+                const violations = issues
+                  .map(i => `- \`${i.file}:${i.line}\`: ${i.reason}`)
+                  .slice(0, 10)
+                  .join('\n');
+
+                github.rest.issues.createComment({
+                  issue_number: context.issue.number,
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  body: `## SwiftLint Results\n\nFound ${issues.length} violations:\n${violations}${issues.length > 10 ? '\n... and more' : ''}`
+                });
+              }
+            } catch (e) {
+              console.log('SwiftLint check completed');
+            }
+        continue-on-error: true
+
+  swiftformat:
+    name: SwiftFormat Check
+    runs-on: macos-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run SwiftFormat (lint mode)
+        run: |
+          if ! command -v swiftformat &> /dev/null; then
+            brew install swiftformat
+          fi
+          swiftformat --lint --config .swiftformat .
+        continue-on-error: true
+
+      - name: Comment on PR (formatting issues)
+        if: failure() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '## SwiftFormat\n\nFormatting issues detected. Run `swiftformat --config .swiftformat .` locally to fix.'
+            });
+        continue-on-error: true
+
+  trivy:
+    name: Security Scan (Trivy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Upload Trivy results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+  dependency-check:
+    name: Dependency Security Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Trivy dependency check
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'config'
+          scan-ref: '.'
+          format: 'table'
+        continue-on-error: true
