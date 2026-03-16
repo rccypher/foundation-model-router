@@ -11,7 +11,7 @@ let package = Package(
     products: [
         .library(
             name: "FoundationModelRouter",
-            targets: ["Router", "Models", "Providers", "API", "Overlay", "Memory"]
+            targets: ["Router", "Models", "Providers", "API", "Overlay", "Memory", "NetworkMonitoring", "Session"]
         ),
         .library(
             name: "Router",
@@ -38,8 +38,8 @@ let package = Package(
             targets: ["Memory"]
         ),
         .library(
-            name: "Network",
-            targets: ["Network"]
+            name: "NetworkMonitoring",
+            targets: ["NetworkMonitoring"]
         ),
         .library(
             name: "Session",
@@ -48,6 +48,10 @@ let package = Package(
         .library(
             name: "Email",
             targets: ["Email"]
+        ),
+        .executable(
+            name: "FoundationModelRouterApp",
+            targets: ["App"]
         )
     ],
     dependencies: [
@@ -55,7 +59,8 @@ let package = Package(
         // .package(url: "https://github.com/mattt/AnyLanguageModel", branch: "main"),
 
         // Phase 2: Vector search and persistent storage
-        .package(url: "https://github.com/rryam/VecturaKit.git", .exact("1.0.0")),
+        // VecturaKit deferred to Phase 3 due to dependency issues
+        // .package(url: "https://github.com/rryam/VecturaKit.git", exact: "1.0.0"),
         .package(url: "https://github.com/groue/GRDB.swift.git", from: "6.0.0"),
         // SQLCipher integrated via GRDB
     ],
@@ -82,22 +87,29 @@ let package = Package(
         ),
         .target(
             name: "Overlay",
-            dependencies: ["Models"],
+            dependencies: ["Models", "API", "Providers"],
             path: "Sources/Overlay"
         ),
         .target(
             name: "Memory",
-            dependencies: ["Models", "Providers", "GRDB", "VecturaKit"],
+            dependencies: [
+                "Models",
+                "Providers",
+                .product(name: "GRDB", package: "GRDB.swift")
+            ],
             path: "Sources/Memory"
         ),
         .target(
-            name: "Network",
+            name: "NetworkMonitoring",
             dependencies: ["Models"],
-            path: "Sources/Network"
+            path: "Sources/NetworkMonitoring",
+            linkerSettings: [
+                .linkedFramework("Network")
+            ]
         ),
         .target(
             name: "Session",
-            dependencies: ["Models", "Memory", "Network"],
+            dependencies: ["Models", "Memory", "NetworkMonitoring"],
             path: "Sources/Session"
         ),
         .target(
@@ -105,42 +117,89 @@ let package = Package(
             dependencies: ["Models", "Memory"],
             path: "Sources/Email"
         ),
+        .executableTarget(
+            name: "App",
+            dependencies: ["Models", "NetworkMonitoring", "Session", "Overlay"],
+            path: "Sources/App"
+        ),
+
+        // Shared test utilities (available to all test targets)
+        .target(
+            name: "TestUtilities",
+            dependencies: [
+                "Models",
+                "Memory",
+                "Providers",
+                .product(name: "GRDB", package: "GRDB.swift")
+            ],
+            path: "Tests/Shared"
+        ),
 
         // Test targets
         .testTarget(
             name: "RouterTests",
-            dependencies: ["Router", "Models"],
+            dependencies: ["Router", "Models", "TestUtilities"],
             path: "Tests/RouterTests"
         ),
         .testTarget(
             name: "ProvidersTests",
-            dependencies: ["Providers", "Models", "API"],
+            dependencies: ["Providers", "Models", "API", "TestUtilities"],
             path: "Tests/ProvidersTests"
         ),
         .testTarget(
             name: "MemoryTests",
-            dependencies: ["Memory", "Models", "GRDB"],
+            dependencies: [
+                "Memory",
+                "Models",
+                "TestUtilities",
+                .product(name: "GRDB", package: "GRDB.swift")
+            ],
             path: "Tests/MemoryTests"
         ),
         .testTarget(
             name: "OverlayTests",
-            dependencies: ["Overlay", "Providers"],
+            dependencies: ["Overlay", "Providers", "Models", "TestUtilities"],
             path: "Tests/OverlayTests"
         ),
         .testTarget(
             name: "EmailTests",
-            dependencies: ["Email", "Models"],
+            dependencies: ["Email", "Models", "Memory", "TestUtilities"],
             path: "Tests/EmailTests"
         ),
         .testTarget(
             name: "SessionTests",
-            dependencies: ["Session", "Memory"],
+            dependencies: ["Session", "Memory", "Models", "TestUtilities"],
             path: "Tests/SessionTests"
         ),
         .testTarget(
+            name: "NetworkTests",
+            dependencies: ["NetworkMonitoring", "Models", "TestUtilities"],
+            path: "Tests/NetworkTests"
+        ),
+        .testTarget(
             name: "IntegrationTests",
-            dependencies: ["Overlay", "Memory", "Email", "Session", "Router", "Providers"],
+            dependencies: [
+                "Overlay",
+                "Memory",
+                "Email",
+                "Session",
+                "Router",
+                "Providers",
+                "Models",
+                "TestUtilities"
+            ],
             path: "Tests/IntegrationTests"
+        ),
+        .testTarget(
+            name: "PerformanceTests",
+            dependencies: [
+                "Memory",
+                "Overlay",
+                "Models",
+                "TestUtilities",
+                .product(name: "GRDB", package: "GRDB.swift")
+            ],
+            path: "Tests/PerformanceTests"
         )
     ]
 )

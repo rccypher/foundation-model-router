@@ -10,7 +10,7 @@ import Foundation
 // MARK: - Model Tier Enum
 
 /// Model tier classification (1=on-device, 2=Haiku, 3=Sonnet, 4=Opus)
-public enum ModelTier: Int, Sendable, Hashable, CaseIterable, CustomStringConvertible {
+public enum ModelTier: Int, Sendable, Hashable, CaseIterable, CustomStringConvertible, Codable {
     case tier1 = 1
     case tier2 = 2
     case tier3 = 3
