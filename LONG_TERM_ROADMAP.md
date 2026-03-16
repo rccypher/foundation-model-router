@@ -687,15 +687,22 @@ By end of Phase 6, assistant should:
 
 ---
 
-## Questions for Clarification
+## Product Decisions Finalized ✅
 
-Before proceeding with Phase 3 scoping:
+| # | Decision | Your Choice | Impact |
+|----|----------|-----------|--------|
+| 1 | Computation Model | 100% Local | All processing on your Mac; cloud only for encrypted backups |
+| 2 | Chat Platforms (Phase 3) | iMessage + Discord | Highest priority integrations; Slack/Teams deferred |
+| 3 | Document Sources | Google Drive + Local Files | Focus on personal docs; Notion deferred to Phase 3.2 |
+| 4 | Learning from Feedback | Immediate | Update preferences in real-time (no batch delays) |
+| 5 | Cloud Sync | Encrypted Cloud Backups | Optional encrypted sync for multi-device + recovery |
 
-1. **Cloud vs. Local:** Should Phase 6 include cloud sync, or stay 100% local?
-2. **Chat Platforms:** Which chat clients are highest priority? (Slack, Discord, Teams, iMessage, etc.)
-3. **Document Scope:** What document types matter most? (Google Drive, Notion, local files, etc.)
-4. **Learning Speed:** How often should agent learn from feedback? (immediate vs. batch)
-5. **Privacy Comfort:** How comfortable are you with encrypted cloud backups vs. local-only?
+**Rationale:**
+- Local-first preserves privacy; cloud is optional backup only
+- iMessage + Discord cover personal + community communication
+- Google Drive + local files are 80% of personal knowledge
+- Immediate learning enables rapid agent improvement
+- Encrypted backups provide safety net without forcing cloud
 
 ---
 
