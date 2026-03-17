@@ -21,14 +21,14 @@ public struct VerificationFeedback: Sendable, Codable {
     public let userNote: String?
 
     public init(
-        id: String,
+        id: String = UUID().uuidString,
         relationshipId: String,
         action: String,
         oldConfidence: Double,
         newConfidence: Double,
         extractionMethod: String,
         relationshipType: String,
-        timestamp: Int,
+        timestamp: Int = Int(Date().timeIntervalSince1970),
         userNote: String? = nil
     ) {
         self.id = id

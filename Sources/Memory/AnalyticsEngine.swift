@@ -342,4 +342,198 @@ public actor AnalyticsEngine {
             return "stable"
         }
     }
+
+    // MARK: - Predictive Analytics
+
+    /// Forecast metric values for next 7 days
+    public func getPredictiveMetrics(
+        metric: String,
+        days: Int = 7
+    ) async throws -> PredictiveMetrics {
+        let historicalData = try await getTrendData(metric: metric, days: 7)
+        guard !historicalData.isEmpty else {
+            return PredictiveMetrics(
+                metric: metric,
+                currentValue: 0.0,
+                forecastedValues: [],
+                confidence: 0.0,
+                trend: "stable"
+            )
+        }
+
+        // Simple linear regression for forecast
+        var sumX: Double = 0
+        var sumY: Double = 0
+        var sumXY: Double = 0
+        var sumX2: Double = 0
+
+        for (index, point) in historicalData.enumerated() {
+            let x = Double(index)
+            let y = point.value
+            sumX += x
+            sumY += y
+            sumXY += x * y
+            sumX2 += x * x
+        }
+
+        let n = Double(historicalData.count)
+        let slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX)
+        let intercept = (sumY - slope * sumX) / n
+
+        var forecastPoints: [TrendPoint] = []
+        var forecastedValues: [Double] = []
+
+        for dayOffset in 1...days {
+            let predictedValue = intercept + slope * Double(dayOffset)
+            let normalizedValue = max(0.0, min(1.0, predictedValue)) // Clamp between 0 and 1
+            forecastedValues.append(normalizedValue)
+
+            let calendar = Calendar.current
+            let date = calendar.date(byAdding: .day, value: dayOffset, to: Date())!
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "MMM d"
+            let label = dateFormatter.string(from: date)
+
+            forecastPoints.append(TrendPoint(date: date, value: normalizedValue, label: label))
+        }
+
+        let currentValue = historicalData.last?.value ?? 0.0
+        let confidenceScore = min(0.95, 0.7 + Double(historicalData.count) * 0.05)
+        let trendDir = slope > 0.05 ? "up" : (slope < -0.05 ? "down" : "stable")
+
+        return PredictiveMetrics(
+            metric: metric,
+            currentValue: currentValue,
+            forecastedValues: forecastPoints,
+            confidence: confidenceScore,
+            trend: trendDir
+        )
+    }
+
+    // MARK: - Anomaly Detection
+
+    /// Detect anomalies in approval rate
+    public func detectAnomalies(metric: String = "approval_rate") async throws -> [AnomalyDetection] {
+        let trendData = try await getTrendData(metric: metric, days: 14)
+        guard trendData.count >= 5 else { return [] }
+
+        var anomalies: [AnomalyDetection] = []
+
+        // Calculate mean and standard deviation
+        let mean = trendData.map { $0.value }.reduce(0, +) / Double(trendData.count)
+        let variance = trendData.map { pow($0.value - mean, 2) }.reduce(0, +) / Double(trendData.count)
+        let stdDev = sqrt(variance)
+
+        // Check for values > 2 standard deviations from mean
+        for point in trendData {
+            let zScore = abs((point.value - mean) / max(stdDev, 0.01))
+            if zScore > 2.0 {
+                let deviation = ((point.value - mean) / max(mean, 0.01)) * 100
+                let severity = zScore > 3.0 ? "high" : "medium"
+                let description = "Approval rate \(severity == "high" ? "significantly" : "moderately") \(point.value > mean ? "above" : "below") baseline"
+
+                anomalies.append(AnomalyDetection(
+                    timestamp: Int(point.date.timeIntervalSince1970),
+                    metric: metric,
+                    expectedValue: mean,
+                    actualValue: point.value,
+                    deviation: deviation,
+                    severity: severity,
+                    description: description
+                ))
+            }
+        }
+
+        return anomalies
+    }
+
+    // MARK: - User Segmentation
+
+    /// Get approval rate for specific user segment
+    public func getApprovalRateForSegment(
+        criteria: [String: String],
+        timeframe: TimeInterval = 86400.0
+    ) async throws -> Double {
+        guard let store = memoryStore else { return 0.0 }
+
+        let events = try await store.getAnalyticsEvents(
+            eventType: "verification",
+            since: Date(timeIntervalSinceNow: -timeframe)
+        )
+
+        let filtered = events.filter { event in
+            guard let meta = event.metadata else { return false }
+            for (key, value) in criteria {
+                if let metaValue = meta[key], case .string(let metaStr) = metaValue {
+                    if metaStr != value { return false }
+                } else {
+                    return false
+                }
+            }
+            return true
+        }
+
+        guard !filtered.isEmpty else { return 0.0 }
+        let approved = filtered.filter { $0.action == "approve" }.count
+        return Double(approved) / Double(filtered.count)
+    }
+
+    // MARK: - Period Comparison
+
+    /// Compare metrics between two time periods
+    public func comparePeriods(
+        metric: String,
+        period1Days: Int = 7,
+        period2Days: Int = 7
+    ) async throws -> PeriodComparison {
+        let calendar = Calendar.current
+
+        // Period 2: Recent (most recent N days)
+        let period2End = Date()
+        let period2Start = calendar.date(byAdding: .day, value: -period2Days, to: period2End)!
+
+        // Period 1: Previous (N days before period 2)
+        let period1End = period2Start
+        let period1Start = calendar.date(byAdding: .day, value: -period1Days, to: period1End)!
+
+        guard let store = memoryStore else {
+            return PeriodComparison(metric: metric, period1Value: 0.0, period2Value: 0.0)
+        }
+
+        let period1Events = try await store.getAnalyticsEvents(
+            eventType: "verification",
+            since: period1Start,
+            until: period1End
+        )
+
+        let period2Events = try await store.getAnalyticsEvents(
+            eventType: "verification",
+            since: period2Start,
+            until: period2End
+        )
+
+        var period1Value: Double = 0.0
+        var period2Value: Double = 0.0
+
+        switch metric {
+        case "approval_rate":
+            guard !period1Events.isEmpty else { period1Value = 0.0; break }
+            let p1Approved = period1Events.filter { $0.action == "approve" }.count
+            period1Value = Double(p1Approved) / Double(period1Events.count)
+
+            guard !period2Events.isEmpty else { period2Value = 0.0; break }
+            let p2Approved = period2Events.filter { $0.action == "approve" }.count
+            period2Value = Double(p2Approved) / Double(period2Events.count)
+
+        case "event_count":
+            period1Value = Double(period1Events.count)
+            period2Value = Double(period2Events.count)
+
+        default:
+            period1Value = 0.0
+            period2Value = 0.0
+        }
+
+        return PeriodComparison(metric: metric, period1Value: period1Value, period2Value: period2Value)
+    }
 }

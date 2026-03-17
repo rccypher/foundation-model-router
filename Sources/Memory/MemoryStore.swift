@@ -1225,6 +1225,27 @@ public actor MemoryStore {
         }
     }
 
+    /// Get all feedback records
+    public func getAllVerificationFeedback() async throws -> [VerificationFeedback] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            do {
+                return try VerificationFeedback.fetchAll(
+                    db,
+                    sql: """
+                    SELECT id, relationshipId, action, oldConfidence, newConfidence,
+                           extractionMethod, relationshipType, timestamp
+                    FROM mlFeedback
+                    ORDER BY timestamp DESC
+                    """
+                )
+            } catch {
+                // If GRDB decoding fails, return empty array
+                return []
+            }
+        }
+    }
+
     /// Get feedback records with optional limit
     public func getVerificationFeedback(limit: Int = 1000) async throws -> [VerificationFeedback] {
         let db = try getDatabase()
@@ -1408,6 +1429,31 @@ public actor MemoryStore {
             return arr.map { convertAnyCodableToAny($0) }
         case .object(let obj):
             return convertAnyCodableToDictionary(obj)
+        }
+    }
+
+    /// Delete analytics event by ID
+    public func deleteAnalyticsEvent(_ eventId: String) async throws {
+        let db = try getDatabase()
+
+        try await db.write { db in
+            try db.execute(
+                sql: "DELETE FROM analyticsEvents WHERE id = ?",
+                arguments: [eventId]
+            )
+        }
+    }
+
+    /// Delete analytics events older than timestamp
+    public func deleteAnalyticsEventsBefore(_ timestamp: Int) async throws -> Int {
+        let db = try getDatabase()
+
+        return try await db.write { db in
+            try db.execute(
+                sql: "DELETE FROM analyticsEvents WHERE timestamp < ?",
+                arguments: [timestamp]
+            )
+            return db.changes
         }
     }
 }

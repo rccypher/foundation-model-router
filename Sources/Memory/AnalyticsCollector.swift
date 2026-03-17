@@ -15,11 +15,13 @@ public actor AnalyticsCollector {
 
     private weak var memoryStore: MemoryStore?
     private var eventBuffer: [AnalyticsEvent] = []
-    private let bufferFlushInterval: TimeInterval = 10.0 // seconds
+    private let bufferFlushThreshold: Int = 25 // Optimized: flush at 25 instead of 50
+    private let bufferFlushInterval: TimeInterval = 5.0 // Optimized: 5 seconds instead of 10
     private var lastFlushTime: Date = Date()
+    private var flushTimer: Task<Void, Never>?
 
     private init() {
-        // Auto-flush is handled manually or via collection threshold
+        // Auto-flush timer will be started on initialization
     }
 
     // MARK: - Initialization
@@ -45,8 +47,8 @@ public actor AnalyticsCollector {
         )
         eventBuffer.append(event)
 
-        // Flush if buffer is large
-        if eventBuffer.count >= 50 {
+        // Flush if buffer reaches optimized threshold
+        if eventBuffer.count >= bufferFlushThreshold {
             Task {
                 await flushEvents()
             }
@@ -131,6 +133,25 @@ public actor AnalyticsCollector {
     /// Get last flush time
     public func getLastFlushTime() -> Date {
         return lastFlushTime
+    }
+
+    /// Start automatic flush timer
+    public func startAutoFlush() {
+        stopAutoFlush()
+        flushTimer = Task {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: UInt64(bufferFlushInterval * 1_000_000_000))
+                if !Task.isCancelled {
+                    await flushEvents()
+                }
+            }
+        }
+    }
+
+    /// Stop automatic flush timer
+    public func stopAutoFlush() {
+        flushTimer?.cancel()
+        flushTimer = nil
     }
 
 }

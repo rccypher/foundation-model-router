@@ -539,4 +539,362 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(events.count, 1)
         XCTAssertNotNil(events[0].metadata)
     }
+
+    // MARK: - Predictive Metrics Tests
+
+    func testPredictiveMetrics() async throws {
+        // Create trend data
+        for i in 0..<7 {
+            let action = i < 5 ? "approve" : "reject"
+            await analyticsCollector.collectVerificationEvent(
+                action: action,
+                relationshipId: "rel-\(i)"
+            )
+        }
+        await analyticsCollector.flushEvents()
+
+        // Get predictive metrics
+        let predictive = try await analyticsEngine.getPredictiveMetrics(metric: "approval_rate")
+
+        XCTAssertEqual(predictive.metric, "approval_rate")
+        XCTAssertGreaterThan(predictive.confidence, 0.0)
+        XCTAssertLessThanOrEqual(predictive.confidence, 1.0)
+        XCTAssertEqual(predictive.forecastedValues.count, 7)
+    }
+
+    func testPredictionAccuracy() async throws {
+        // Create consistent trend
+        for day in 0..<14 {
+            let date = Calendar.current.date(byAdding: .day, value: -day, to: Date())!
+            let startOfDay = Calendar.current.startOfDay(for: date)
+
+            for i in 0..<5 {
+                let timestamp = Int(startOfDay.timeIntervalSince1970) + i * 3600
+                var event = AnalyticsEvent(eventType: "verification", relationshipId: "rel-\(day)-\(i)")
+                event.timestamp = timestamp
+                event.action = "approve"
+                try await memoryStore.recordAnalyticsEvent(event)
+            }
+        }
+
+        let predictive = try await analyticsEngine.getPredictiveMetrics(metric: "approval_rate")
+
+        // For consistently high approval, forecast should stay high
+        XCTAssertGreater(predictive.currentValue, 0.8)
+        let forecastAvg = predictive.forecastedValues.map { $0.value }.reduce(0, +) / Double(predictive.forecastedValues.count)
+        XCTAssertGreater(forecastAvg, 0.7) // Should forecast high approval continues
+    }
+
+    // MARK: - Anomaly Detection Tests
+
+    func testAnomalyDetection() async throws {
+        // Create normal baseline
+        for i in 0..<10 {
+            await analyticsCollector.collectVerificationEvent(
+                action: "approve",
+                relationshipId: "rel-\(i)"
+            )
+        }
+        await analyticsCollector.flushEvents()
+
+        // Create anomaly (sudden drop)
+        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
+        let startOfYesterday = Calendar.current.startOfDay(for: yesterday)
+
+        for i in 0..<3 {
+            let timestamp = Int(startOfYesterday.timeIntervalSince1970) + i * 3600
+            var event = AnalyticsEvent(eventType: "verification", relationshipId: "anom-\(i)")
+            event.timestamp = timestamp
+            event.action = "reject"
+            try await memoryStore.recordAnalyticsEvent(event)
+        }
+
+        let anomalies = try await analyticsEngine.detectAnomalies(metric: "approval_rate")
+
+        XCTAssertGreaterThan(anomalies.count, 0)
+        for anomaly in anomalies {
+            XCTAssertNotNil(anomaly.severity)
+            XCTAssertNotNil(anomaly.description)
+        }
+    }
+
+    // MARK: - User Segmentation Tests
+
+    func testUserSegmentation() async throws {
+        // Create events for different user segments
+        for userId in ["premium_user_1", "premium_user_2"] {
+            for i in 0..<8 {
+                await analyticsCollector.collectVerificationEvent(
+                    action: "approve",
+                    relationshipId: "rel-\(userId)-\(i)",
+                    metadata: ["user_type": .string("premium")]
+                )
+            }
+        }
+
+        for userId in ["free_user_1", "free_user_2"] {
+            for i in 0..<5 {
+                await analyticsCollector.collectVerificationEvent(
+                    action: i < 3 ? "approve" : "reject",
+                    relationshipId: "rel-\(userId)-\(i)",
+                    metadata: ["user_type": .string("free")]
+                )
+            }
+        }
+        await analyticsCollector.flushEvents()
+
+        // Get segmented metrics
+        let premiumRate = try await analyticsEngine.getApprovalRateForSegment(
+            criteria: ["user_type": "premium"]
+        )
+        let freeRate = try await analyticsEngine.getApprovalRateForSegment(
+            criteria: ["user_type": "free"]
+        )
+
+        XCTAssertEqual(premiumRate, 1.0) // 100% approval for premium
+        XCTAssertEqual(freeRate, 0.6, accuracy: 0.01) // 60% approval for free
+        XCTAssertGreater(premiumRate, freeRate) // Premium should be better
+    }
+
+    // MARK: - Period Comparison Tests
+
+    func testPeriodComparison() async throws {
+        let calendar = Calendar.current
+
+        // Period 1: 14-7 days ago (lower approval)
+        let period1Start = calendar.date(byAdding: .day, value: -14, to: Date())!
+        let period1End = calendar.date(byAdding: .day, value: -7, to: Date())!
+
+        for i in 0..<10 {
+            let date = calendar.date(byAdding: .hour, value: i, to: period1Start)!
+            var event = AnalyticsEvent(eventType: "verification", relationshipId: "p1-rel-\(i)")
+            event.timestamp = Int(date.timeIntervalSince1970)
+            event.action = i < 5 ? "approve" : "reject" // 50% approval
+            try await memoryStore.recordAnalyticsEvent(event)
+        }
+
+        // Period 2: 7-0 days ago (higher approval)
+        let period2Start = calendar.date(byAdding: .day, value: -7, to: Date())!
+        let period2End = Date()
+
+        for i in 0..<10 {
+            let date = calendar.date(byAdding: .hour, value: i, to: period2Start)!
+            var event = AnalyticsEvent(eventType: "verification", relationshipId: "p2-rel-\(i)")
+            event.timestamp = Int(date.timeIntervalSince1970)
+            event.action = i < 8 ? "approve" : "reject" // 80% approval
+            try await memoryStore.recordAnalyticsEvent(event)
+        }
+
+        let comparison = try await analyticsEngine.comparePeriods(metric: "approval_rate", period1Days: 7, period2Days: 7)
+
+        XCTAssertGreater(comparison.period2Value, comparison.period1Value) // Period 2 should be better
+        XCTAssertGreater(comparison.changePercent, 0) // Positive change
+        XCTAssertEqual(comparison.trend, "up")
+    }
+
+    // MARK: - Goal Tracking Tests
+
+    func testGoalTracking() async throws {
+        let deadline = Int(Date(timeIntervalSinceNow: 604800).timeIntervalSince1970) // 1 week from now
+
+        var goal = AnalyticsGoal(
+            name: "Improve Approval Rate",
+            metric: "approval_rate",
+            targetValue: 0.85,
+            currentValue: 0.70,
+            deadline: deadline
+        )
+
+        // Update goal status
+        goal = try await metricsCalculator.checkGoalStatus(goal: goal, currentValue: 0.72)
+        XCTAssertEqual(goal.status, "on_track")
+
+        // Simulate achieving goal
+        goal = try await metricsCalculator.checkGoalStatus(goal: goal, currentValue: 0.85)
+        XCTAssertEqual(goal.status, "completed")
+    }
+
+    // MARK: - Alert Checking Tests
+
+    func testAlertThresholds() async throws {
+        let alert = AnalyticsAlert(
+            name: "Low Approval Rate",
+            metric: "approval_rate",
+            condition: "less_than",
+            threshold: 0.60
+        )
+
+        // Should trigger when below threshold
+        let triggered = try await metricsCalculator.checkAlertThreshold(alert: alert, currentValue: 0.50)
+        XCTAssertTrue(triggered)
+
+        // Should not trigger when above threshold
+        let notTriggered = try await metricsCalculator.checkAlertThreshold(alert: alert, currentValue: 0.70)
+        XCTAssertFalse(notTriggered)
+    }
+
+    // MARK: - A/B Test Analysis Tests
+
+    func testABTestAnalysis() async throws {
+        let controlMetrics = [0.70, 0.72, 0.68, 0.71, 0.69]
+        let treatmentMetrics = [0.78, 0.80, 0.76, 0.82, 0.79]
+
+        let result = try await metricsCalculator.analyzeABTest(
+            controlMetrics: controlMetrics,
+            treatmentMetrics: treatmentMetrics
+        )
+
+        XCTAssertGreater(result.improvement, 0) // Treatment should be better
+        XCTAssertGreater(result.treatmentMetric, result.controlMetric)
+        XCTAssertLessThan(result.pValue, 0.1) // Should be significant
+    }
+
+    // MARK: - Data Export Tests
+
+    func testExportEventsAsJSON() async throws {
+        // Create test events
+        for i in 0..<5 {
+            await analyticsCollector.collectVerificationEvent(
+                action: "approve",
+                relationshipId: "rel-\(i)"
+            )
+        }
+        await analyticsCollector.flushEvents()
+
+        let export = try await metricsCalculator.exportEventsAsJSON(limit: 10)
+
+        XCTAssertEqual(export.format, "json")
+        XCTAssertEqual(export.rowCount, 5)
+        XCTAssertTrue(export.data.contains("approval"))
+    }
+
+    func testExportEventsAsCSV() async throws {
+        // Create test events
+        for i in 0..<5 {
+            await analyticsCollector.collectVerificationEvent(
+                action: "approve",
+                relationshipId: "rel-\(i)"
+            )
+        }
+        await analyticsCollector.flushEvents()
+
+        let export = try await metricsCalculator.exportEventsAsCSV(limit: 10)
+
+        XCTAssertEqual(export.format, "csv")
+        XCTAssertEqual(export.rowCount, 5)
+        XCTAssertTrue(export.data.contains("eventType"))
+        XCTAssertTrue(export.data.contains("verification"))
+    }
+
+    // MARK: - Data Integrity Tests
+
+    func testDataIntegrityWithLargeVolume() async throws {
+        // Insert large number of events
+        for i in 0..<100 {
+            await analyticsCollector.collectVerificationEvent(
+                action: i % 3 == 0 ? "reject" : "approve",
+                relationshipId: "rel-\(i % 10)",
+                metadata: ["batch": .int(i / 25)]
+            )
+        }
+        await analyticsCollector.flushEvents()
+
+        let events = try await memoryStore.getAnalyticsEvents(eventType: "verification")
+        XCTAssertGreaterThanOrEqual(events.count, 100) // All events recorded
+
+        // Verify calculation accuracy
+        let approvalRate = try await analyticsEngine.getApprovalRate()
+        let expectedRate = Double(events.filter { $0.action == "approve" }.count) / Double(events.count)
+        XCTAssertEqual(approvalRate, expectedRate, accuracy: 0.01)
+    }
+
+    func testDashboardRenderTime() async throws {
+        // Create sufficient test data
+        for i in 0..<20 {
+            await analyticsCollector.collectVerificationEvent(
+                action: "approve",
+                relationshipId: "rel-\(i)"
+            )
+        }
+        await analyticsCollector.flushEvents()
+
+        // Get metrics and measure calculation time
+        let start = Date()
+        _ = try await analyticsEngine.getMetricsSnapshot()
+        let calculationTime = Int(Date().timeIntervalSince(start) * 1000)
+
+        // Should be well under 250ms
+        XCTAssertLessThan(calculationTime, 250)
+    }
+
+    // MARK: - Edge Case Tests
+
+    func testEmptyDatasetHandling() async throws {
+        // Should not crash with no data
+        let snapshot = try await analyticsEngine.getMetricsSnapshot()
+        XCTAssertEqual(snapshot.approvalRate, 0.0)
+
+        let insights = try await analyticsEngine.generateInsights()
+        XCTAssertGreaterThan(insights.count, 0) // Should still generate insights
+
+        let trend = try await analyticsEngine.getTrendData(metric: "approval_rate")
+        XCTAssertGreaterThan(trend.count, 0) // Should return data for days
+    }
+
+    func testEventTimestampOrdering() async throws {
+        // Create events with specific timestamps
+        let now = Date()
+        let oneHourAgo = now.addingTimeInterval(-3600)
+        let twoHoursAgo = now.addingTimeInterval(-7200)
+
+        var event1 = AnalyticsEvent(eventType: "verification", relationshipId: "rel-1")
+        event1.timestamp = Int(twoHoursAgo.timeIntervalSince1970)
+        event1.action = "approve"
+
+        var event2 = AnalyticsEvent(eventType: "verification", relationshipId: "rel-2")
+        event2.timestamp = Int(oneHourAgo.timeIntervalSince1970)
+        event2.action = "approve"
+
+        var event3 = AnalyticsEvent(eventType: "verification", relationshipId: "rel-3")
+        event3.timestamp = Int(now.timeIntervalSince1970)
+        event3.action = "reject"
+
+        try await memoryStore.recordAnalyticsEvent(event1)
+        try await memoryStore.recordAnalyticsEvent(event2)
+        try await memoryStore.recordAnalyticsEvent(event3)
+
+        let events = try await memoryStore.getAnalyticsEvents(eventType: "verification")
+
+        // Should be ordered by timestamp descending
+        XCTAssertEqual(events[0].timestamp, Int(now.timeIntervalSince1970))
+        XCTAssertEqual(events[2].timestamp, Int(twoHoursAgo.timeIntervalSince1970))
+    }
+
+    func testOptimizedEventBatching() async throws {
+        // Test that batching works efficiently
+        let startBuffer = await analyticsCollector.getBufferSize()
+
+        for i in 0..<20 {
+            await analyticsCollector.collectVerificationEvent(
+                action: "approve",
+                relationshipId: "rel-\(i)"
+            )
+        }
+
+        let afterCollection = await analyticsCollector.getBufferSize()
+        XCTAssertEqual(afterCollection, 20)
+
+        // Should auto-flush at 25 threshold
+        for i in 20..<26 {
+            await analyticsCollector.collectVerificationEvent(
+                action: "approve",
+                relationshipId: "rel-\(i)"
+            )
+        }
+
+        try await Task.sleep(nanoseconds: 100_000_000) // Give flush time
+
+        let afterFlush = await analyticsCollector.getBufferSize()
+        XCTAssertLessThan(afterFlush, 26) // Should have flushed
+    }
 }

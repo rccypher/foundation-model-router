@@ -206,3 +206,237 @@ public struct PerformanceMetrics: Sendable {
         self.memoryUsage = memoryUsage
     }
 }
+
+// MARK: - Predictive Metrics
+
+/// Forecast data for future predictions
+public struct PredictiveMetrics: Sendable {
+    public let metric: String
+    public let currentValue: Double
+    public let forecastedValues: [TrendPoint] // 7-day forecast
+    public let confidence: Double // 0.0-1.0
+    public let trend: String // "up", "down", "stable"
+
+    public init(
+        metric: String,
+        currentValue: Double,
+        forecastedValues: [TrendPoint],
+        confidence: Double,
+        trend: String
+    ) {
+        self.metric = metric
+        self.currentValue = currentValue
+        self.forecastedValues = forecastedValues
+        self.confidence = confidence
+        self.trend = trend
+    }
+}
+
+// MARK: - Anomaly Detection
+
+/// Detected anomaly in analytics data
+public struct AnomalyDetection: Sendable {
+    public let timestamp: Int
+    public let metric: String
+    public let expectedValue: Double
+    public let actualValue: Double
+    public let deviation: Double // percentage from expected
+    public let severity: String // "low", "medium", "high"
+    public let description: String
+
+    public init(
+        timestamp: Int,
+        metric: String,
+        expectedValue: Double,
+        actualValue: Double,
+        deviation: Double,
+        severity: String,
+        description: String
+    ) {
+        self.timestamp = timestamp
+        self.metric = metric
+        self.expectedValue = expectedValue
+        self.actualValue = actualValue
+        self.deviation = deviation
+        self.severity = severity
+        self.description = description
+    }
+}
+
+// MARK: - Goal Tracking
+
+/// Goal for tracking and achieving targets
+public struct AnalyticsGoal: Sendable {
+    public let id: String
+    public let name: String
+    public let metric: String
+    public let targetValue: Double
+    public let currentValue: Double
+    public let deadline: Int // timestamp
+    public let createdAt: Int // timestamp
+    public let status: String // "on_track", "at_risk", "completed", "failed"
+
+    public init(
+        id: String = UUID().uuidString,
+        name: String,
+        metric: String,
+        targetValue: Double,
+        currentValue: Double,
+        deadline: Int,
+        createdAt: Int = Int(Date().timeIntervalSince1970),
+        status: String = "on_track"
+    ) {
+        self.id = id
+        self.name = name
+        self.metric = metric
+        self.targetValue = targetValue
+        self.currentValue = currentValue
+        self.deadline = deadline
+        self.createdAt = createdAt
+        self.status = status
+    }
+}
+
+// MARK: - Alert Configuration
+
+/// Alert rule for analytics thresholds
+public struct AnalyticsAlert: Sendable {
+    public let id: String
+    public let name: String
+    public let metric: String
+    public let condition: String // "greater_than", "less_than", "equals"
+    public let threshold: Double
+    public let enabled: Bool
+    public let createdAt: Int
+
+    public init(
+        id: String = UUID().uuidString,
+        name: String,
+        metric: String,
+        condition: String,
+        threshold: Double,
+        enabled: Bool = true,
+        createdAt: Int = Int(Date().timeIntervalSince1970)
+    ) {
+        self.id = id
+        self.name = name
+        self.metric = metric
+        self.condition = condition
+        self.threshold = threshold
+        self.enabled = enabled
+        self.createdAt = createdAt
+    }
+}
+
+// MARK: - User Segment
+
+/// User segment for slicing analytics data
+public struct UserSegment: Sendable {
+    public let id: String
+    public let name: String
+    public let criteria: [String: AnyCodable]
+    public let userCount: Int
+    public let createdAt: Int
+
+    public init(
+        id: String = UUID().uuidString,
+        name: String,
+        criteria: [String: AnyCodable],
+        userCount: Int = 0,
+        createdAt: Int = Int(Date().timeIntervalSince1970)
+    ) {
+        self.id = id
+        self.name = name
+        self.criteria = criteria
+        self.userCount = userCount
+        self.createdAt = createdAt
+    }
+}
+
+// MARK: - A/B Test
+
+/// A/B test metrics comparison
+public struct ABTestMetrics: Sendable {
+    public let id: String
+    public let name: String
+    public let controlMetric: Double
+    public let treatmentMetric: Double
+    public let improvement: Double // percentage
+    public let pValue: Double // statistical significance
+    public let sampleSize: Int
+    public let status: String // "running", "completed", "inconclusive"
+
+    public init(
+        id: String = UUID().uuidString,
+        name: String,
+        controlMetric: Double,
+        treatmentMetric: Double,
+        improvement: Double,
+        pValue: Double,
+        sampleSize: Int,
+        status: String = "running"
+    ) {
+        self.id = id
+        self.name = name
+        self.controlMetric = controlMetric
+        self.treatmentMetric = treatmentMetric
+        self.improvement = improvement
+        self.pValue = pValue
+        self.sampleSize = sampleSize
+        self.status = status
+    }
+}
+
+// MARK: - Comparison Metrics
+
+/// Time period comparison for metrics
+public struct PeriodComparison: Sendable {
+    public let metric: String
+    public let period1Value: Double
+    public let period2Value: Double
+    public let change: Double // absolute change
+    public let changePercent: Double // percentage change
+    public let trend: String // "up", "down", "stable"
+
+    public init(
+        metric: String,
+        period1Value: Double,
+        period2Value: Double
+    ) {
+        self.metric = metric
+        self.period1Value = period1Value
+        self.period2Value = period2Value
+        self.change = period2Value - period1Value
+        self.changePercent = period1Value != 0 ? ((period2Value - period1Value) / period1Value) * 100 : 0
+
+        if changePercent > 5 {
+            self.trend = "up"
+        } else if changePercent < -5 {
+            self.trend = "down"
+        } else {
+            self.trend = "stable"
+        }
+    }
+}
+
+// MARK: - Data Export
+
+/// Exported analytics data in various formats
+public struct AnalyticsExport: Sendable {
+    public let format: String // "json", "csv"
+    public let data: String // serialized data
+    public let exportedAt: Int
+    public let rowCount: Int
+
+    public init(
+        format: String,
+        data: String,
+        exportedAt: Int = Int(Date().timeIntervalSince1970),
+        rowCount: Int
+    ) {
+        self.format = format
+        self.data = data
+        self.exportedAt = exportedAt
+        self.rowCount = rowCount
+    }
+}

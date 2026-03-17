@@ -18,6 +18,7 @@ public class AnalyticsDashboardViewController: NSViewController {
     private var updateTimer: Timer?
     private var metricsSnapshot: MetricsSnapshot?
     private var insights: [Insight] = []
+    private var lastRenderTime: Int = 0 // Track render performance
 
     // MARK: - UI Components
     private let containerView = NSView()
@@ -229,6 +230,8 @@ public class AnalyticsDashboardViewController: NSViewController {
     private func refreshMetrics() {
         Task {
             do {
+                let renderStart = Date()
+
                 // Get metrics snapshot
                 let snapshot = try await analyticsEngine.getMetricsSnapshot()
                 self.metricsSnapshot = snapshot
@@ -237,17 +240,32 @@ public class AnalyticsDashboardViewController: NSViewController {
                 let insights = try await analyticsEngine.generateInsights()
                 self.insights = insights
 
-                // Update UI on main thread
+                // Update UI on main thread with optimized rendering
                 DispatchQueue.main.async {
+                    let updateStart = Date()
+
+                    // Use CATransaction for smooth rendering
+                    CATransaction.begin()
+                    CATransaction.setCompletionBlock {
+                        self.lastRenderTime = Int(Date().timeIntervalSince(updateStart) * 1000)
+                    }
+
                     self.updateMetricsDisplay(snapshot)
                     self.updateInsightsDisplay(insights)
                     self.updateCharts()
                     self.updateStatusIndicator()
+
+                    CATransaction.commit()
                 }
             } catch {
                 print("Error refreshing analytics: \(error)")
             }
         }
+    }
+
+    /// Get last dashboard render time in milliseconds
+    public func getLastRenderTime() -> Int {
+        return lastRenderTime
     }
 
     private func updateMetricsDisplay(_ snapshot: MetricsSnapshot) {
