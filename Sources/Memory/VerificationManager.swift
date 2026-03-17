@@ -73,7 +73,10 @@ public actor VerificationManager {
 
     /// Approve a relationship
     public func approveRelationship(id: String, note: String? = nil) async throws {
-        guard let store = relationshipStore else { return }
+        guard let store = relationshipStore,
+              let memStore = memoryStore else { return }
+
+        // Get relationship before verification
 
         _ = try await store.verifyRelationship(
             id: id,
@@ -81,11 +84,24 @@ public actor VerificationManager {
             notes: note,
             userId: "user"
         )
+
+        // Record feedback for ML training
+        try await recordFeedback(
+            relationshipId: id,
+            action: "approve",
+            oldConfidence: rel.confidence,
+            newConfidence: rel.confidence,
+            extractionMethod: rel.extractionMethod,
+            relationshipType: rel.relationType.rawValue
+        )
     }
 
     /// Reject a relationship
     public func rejectRelationship(id: String, note: String? = nil) async throws {
-        guard let store = relationshipStore else { return }
+        guard let store = relationshipStore,
+              let memStore = memoryStore else { return }
+
+        // Get relationship before verification
 
         _ = try await store.verifyRelationship(
             id: id,
@@ -93,17 +109,40 @@ public actor VerificationManager {
             notes: note,
             userId: "user"
         )
+
+        // Record feedback for ML training
+        try await recordFeedback(
+            relationshipId: id,
+            action: "reject",
+            oldConfidence: rel.confidence,
+            newConfidence: rel.confidence,
+            extractionMethod: rel.extractionMethod,
+            relationshipType: rel.relationType.rawValue
+        )
     }
 
     /// Adjust confidence and approve
     public func adjustRelationship(id: String, newConfidence: Double, note: String? = nil) async throws {
-        guard let store = relationshipStore else { return }
+        guard let store = relationshipStore,
+              let memStore = memoryStore else { return }
+
+        // Get relationship before verification
 
         _ = try await store.verifyRelationship(
             id: id,
             action: .corrected,
             notes: note,
             userId: "user"
+        )
+
+        // Record feedback for ML training
+        try await recordFeedback(
+            relationshipId: id,
+            action: "correct",
+            oldConfidence: rel.confidence,
+            newConfidence: newConfidence,
+            extractionMethod: rel.extractionMethod,
+            relationshipType: rel.relationType.rawValue
         )
     }
 
@@ -185,5 +224,29 @@ public actor VerificationManager {
         }
 
         return updated
+    }
+
+    // MARK: - ML Training Integration (Milestone C)
+
+    private func recordFeedback(
+        relationshipId: String,
+        action: String,
+        oldConfidence: Double,
+        newConfidence: Double,
+        extractionMethod: String,
+        relationshipType: String
+    ) async throws {
+        guard let store = memoryStore else { return }
+
+        let feedback = VerificationFeedback(
+            relationshipId: relationshipId,
+            action: action,
+            oldConfidence: oldConfidence,
+            newConfidence: newConfidence,
+            extractionMethod: extractionMethod,
+            relationshipType: relationshipType
+        )
+
+        try await store.insertVerificationFeedback(feedback)
     }
 }

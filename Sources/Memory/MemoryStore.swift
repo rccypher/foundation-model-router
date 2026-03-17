@@ -434,6 +434,24 @@ public actor MemoryStore {
         try db.create(index: "idx_verifications_relationship", on: "relationshipVerifications", columns: ["relationshipId"], ifNotExists: true)
         try db.create(index: "idx_verifications_timestamp", on: "relationshipVerifications", columns: ["timestamp"], ifNotExists: true)
 
+        // ML Training Feedback table (Milestone C)
+        try db.create(table: "mlFeedback", ifNotExists: true) { t in
+            t.column("id", .text).primaryKey()
+            t.column("relationshipId", .text).notNull()
+            t.column("action", .text).notNull()
+            t.column("oldConfidence", .double).notNull()
+            t.column("newConfidence", .double).notNull()
+            t.column("extractionMethod", .text).notNull()
+            t.column("relationshipType", .text).notNull()
+            t.column("timestamp", .integer).notNull()
+            t.foreignKey(["relationshipId"], references: "memoryRelations", columns: ["id"], onDelete: .cascade)
+        }
+
+        // Indexes for mlFeedback
+        try db.create(index: "idx_feedback_method", on: "mlFeedback", columns: ["extractionMethod"], ifNotExists: true)
+        try db.create(index: "idx_feedback_type", on: "mlFeedback", columns: ["relationshipType"], ifNotExists: true)
+        try db.create(index: "idx_feedback_timestamp", on: "mlFeedback", columns: ["timestamp"], ifNotExists: true)
+
         // Knowledge Graph Phase 4: Document Index table
         try db.create(table: "documentIndex", ifNotExists: true) { t in
             t.column("id", .text).primaryKey()
@@ -550,6 +568,21 @@ public actor MemoryStore {
         try db.create(index: "idx_entities_canonical", on: "entities", columns: ["canonicalName"], ifNotExists: true)
         try db.create(index: "idx_entities_category", on: "entities", columns: ["category"], ifNotExists: true)
         try db.create(index: "idx_entities_tier", on: "entities", columns: ["tier"], ifNotExists: true)
+
+        // Analytics Events table (Milestone E)
+        try db.create(table: "analyticsEvents", ifNotExists: true) { t in
+            t.column("id", .text).primaryKey()
+            t.column("eventType", .text).notNull() // "verification", "user_behavior", "performance"
+            t.column("relationshipId", .text)
+            t.column("action", .text) // "approve", "reject"
+            t.column("metadata", .text) // JSON
+            t.column("timestamp", .integer).notNull()
+        }
+
+        // Indexes for analyticsEvents
+        try db.create(index: "idx_analytics_eventType", on: "analyticsEvents", columns: ["eventType"], ifNotExists: true)
+        try db.create(index: "idx_analytics_relationshipId", on: "analyticsEvents", columns: ["relationshipId"], ifNotExists: true)
+        try db.create(index: "idx_analytics_timestamp", on: "analyticsEvents", columns: ["timestamp"], ifNotExists: true)
     }
 
     // MARK: - CRUD Operations (Memories)
@@ -1162,6 +1195,219 @@ public actor MemoryStore {
         let db = try getDatabase()
         return try await db.read { db in
             try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM documentIndex") ?? 0
+        }
+    }
+
+    // MARK: - ML Training Feedback (Milestone C)
+
+    /// Insert feedback record
+    public func insertVerificationFeedback(_ feedback: VerificationFeedback) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            try db.execute(
+                sql: """
+                INSERT INTO mlFeedback
+                (id, relationshipId, action, oldConfidence, newConfidence,
+                 extractionMethod, relationshipType, timestamp)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    feedback.id,
+                    feedback.relationshipId,
+                    feedback.action,
+                    feedback.oldConfidence,
+                    feedback.newConfidence,
+                    feedback.extractionMethod,
+                    feedback.relationshipType,
+                    feedback.timestamp
+                ]
+            )
+        }
+    }
+
+    /// Get feedback records with optional limit
+    public func getVerificationFeedback(limit: Int = 1000) async throws -> [VerificationFeedback] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            do {
+                return try VerificationFeedback.fetchAll(
+                    db,
+                    sql: """
+                    SELECT id, relationshipId, action, oldConfidence, newConfidence,
+                           extractionMethod, relationshipType, timestamp
+                    FROM mlFeedback
+                    ORDER BY timestamp DESC
+                    LIMIT ?
+                    """,
+                    arguments: [limit]
+                )
+            } catch {
+                // If GRDB decoding fails, return empty array
+                return []
+            }
+        }
+    }
+
+    /// Get feedback for a specific relationship
+    public func getRelationshipFeedback(relationshipId: String) async throws -> [VerificationFeedback] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            do {
+                return try VerificationFeedback.fetchAll(
+                    db,
+                    sql: """
+                    SELECT id, relationshipId, action, oldConfidence, newConfidence,
+                           extractionMethod, relationshipType, timestamp
+                    FROM mlFeedback
+                    WHERE relationshipId = ?
+                    ORDER BY timestamp DESC
+                    """,
+                    arguments: [relationshipId]
+                )
+            } catch {
+                // If GRDB decoding fails, return empty array
+                return []
+            }
+        }
+    }
+
+    /// Update relationship confidence
+    public func updateRelationshipConfidence(id: String, newConfidence: Double) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            try db.execute(
+                sql: """
+                UPDATE memoryRelations
+                SET confidence = ?, updatedAt = ?
+                WHERE id = ?
+                """,
+                arguments: [newConfidence, Int(Date().timeIntervalSince1970), id]
+            )
+        }
+    }
+
+    /// Delete all feedback (for testing)
+    public func deleteAllFeedback() async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            try db.execute(sql: "DELETE FROM mlFeedback")
+        }
+    }
+
+    // MARK: - Analytics Events (Milestone E)
+
+    /// Record an analytics event
+    public func recordAnalyticsEvent(_ event: AnalyticsEvent) async throws {
+        let db = try getDatabase()
+
+        let metadataJSON = event.metadata.flatMap { meta in
+            try? JSONSerialization.data(withJSONObject: convertAnyCodableToDictionary(meta))
+        }.flatMap { String(data: $0, encoding: .utf8) }
+
+        try await db.write { db in
+            try db.execute(
+                sql: """
+                INSERT INTO analyticsEvents
+                (id, eventType, relationshipId, action, metadata, timestamp)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    event.id,
+                    event.eventType,
+                    event.relationshipId,
+                    event.action,
+                    metadataJSON,
+                    event.timestamp
+                ]
+            )
+        }
+    }
+
+    /// Get analytics events by type
+    public func getAnalyticsEvents(
+        eventType: String,
+        since: Date? = nil,
+        until: Date? = nil,
+        relationshipId: String? = nil
+    ) async throws -> [AnalyticsEvent] {
+        let db = try getDatabase()
+
+        return try await db.read { db in
+            var whereConditions = ["eventType = ?"]
+            var args: [DatabaseValueConvertible] = [eventType]
+
+            if let since = since {
+                whereConditions.append("timestamp >= ?")
+                args.append(Int(since.timeIntervalSince1970))
+            }
+
+            if let until = until {
+                whereConditions.append("timestamp <= ?")
+                args.append(Int(until.timeIntervalSince1970))
+            }
+
+            if let relId = relationshipId {
+                whereConditions.append("relationshipId = ?")
+                args.append(relId)
+            }
+
+            let whereClause = whereConditions.joined(separator: " AND ")
+            let sql = "SELECT id, eventType, relationshipId, action, metadata, timestamp FROM analyticsEvents WHERE \(whereClause) ORDER BY timestamp DESC LIMIT 1000"
+
+            let rows = try db.execute(sql: sql, arguments: args)
+            var events: [AnalyticsEvent] = []
+
+            for row in rows {
+                let id: String = row[0] as? String ?? ""
+                let eventTypeValue: String = row[1] as? String ?? ""
+                let relationshipId: String? = row[2] as? String
+                let action: String? = row[3] as? String
+                let metadataStr: String? = row[4] as? String
+                let timestamp: Int = row[5] as? Int ?? 0
+
+                let metadata = metadataStr.flatMap { metaStr in
+                    try? JSONDecoder().decode([String: AnyCodable].self, from: metaStr.data(using: .utf8)!)
+                }
+
+                events.append(AnalyticsEvent(
+                    id: id,
+                    eventType: eventTypeValue,
+                    relationshipId: relationshipId,
+                    action: action,
+                    metadata: metadata,
+                    timestamp: timestamp
+                ))
+            }
+
+            return events
+        }
+    }
+
+    /// Helper to convert AnyCodable dict to plain dict for JSON serialization
+    private func convertAnyCodableToDictionary(_ dict: [String: AnyCodable]) -> [String: Any] {
+        var result: [String: Any] = [:]
+        for (key, value) in dict {
+            result[key] = convertAnyCodableToAny(value)
+        }
+        return result
+    }
+
+    private func convertAnyCodableToAny(_ value: AnyCodable) -> Any {
+        switch value {
+        case .null:
+            return NSNull()
+        case .bool(let b):
+            return b
+        case .int(let i):
+            return i
+        case .double(let d):
+            return d
+        case .string(let s):
+            return s
+        case .array(let arr):
+            return arr.map { convertAnyCodableToAny($0) }
+        case .object(let obj):
+            return convertAnyCodableToDictionary(obj)
         }
     }
 }

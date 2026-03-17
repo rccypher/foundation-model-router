@@ -10,7 +10,7 @@ import Foundation
 import Models
 import Providers
 
-/// Context injection result
+/// Context injection result (enhanced with Knowledge Graph)
 public struct InjectionContext: Sendable {
     public let augmentedSystemPrompt: String
     public let memoriesUsed: [String] // Memory IDs
@@ -18,18 +18,32 @@ public struct InjectionContext: Sendable {
     public let tokensUsed: Int
     public let retrievalTimeMs: Double
 
+    // Knowledge Graph context (NEW)
+    public let graphContext: GraphContext?  // Entities, relationships, documents
+    public let entitiesFound: [String]      // Entity names discovered in query
+    public let relationshipsInjected: Int   // Number of relationships included
+    public let verificationRequired: Bool   // User needs to verify inferred relationships
+
     public init(
         augmentedSystemPrompt: String,
         memoriesUsed: [String],
         tokensBudgeted: Int,
         tokensUsed: Int,
-        retrievalTimeMs: Double
+        retrievalTimeMs: Double,
+        graphContext: GraphContext? = nil,
+        entitiesFound: [String] = [],
+        relationshipsInjected: Int = 0,
+        verificationRequired: Bool = false
     ) {
         self.augmentedSystemPrompt = augmentedSystemPrompt
         self.memoriesUsed = memoriesUsed
         self.tokensBudgeted = tokensBudgeted
         self.tokensUsed = tokensUsed
         self.retrievalTimeMs = retrievalTimeMs
+        self.graphContext = graphContext
+        self.entitiesFound = entitiesFound
+        self.relationshipsInjected = relationshipsInjected
+        self.verificationRequired = verificationRequired
     }
 }
 
@@ -46,13 +60,14 @@ public struct CompressedHistory: Sendable {
     }
 }
 
-/// Context injector for tier-aware memory retrieval
+/// Context injector for tier-aware memory + knowledge graph retrieval
 public actor ContextInjectorImpl {
 
     // MARK: - Properties
 
     private let vectorIndex: VectorIndexManager
     private let providerFactory: ProviderFactory?
+    private var contextualRetriever: ContextualRetriever?  // Optional KG support
 
     // Tier-specific budgets (FR-230)
     private let tierBudgets: [ModelTier: Int] = [
@@ -62,21 +77,35 @@ public actor ContextInjectorImpl {
         .tier4: 2000
     ]
 
+    // Tier-specific graph context budgets
+    private let graphBudgets: [ModelTier: Int] = [
+        .tier1: 0,        // No graph context for on-device
+        .tier2: 200,      // Minimal: entities + verified only
+        .tier3: 500,      // Standard: entities + relationships
+        .tier4: 1000      // Full: entities + relationships + documents + inferred
+    ]
+
     // MARK: - Initialization
 
     public init(vectorIndex: VectorIndexManager, providerFactory: ProviderFactory? = nil) {
         self.vectorIndex = vectorIndex
         self.providerFactory = providerFactory
+        self.contextualRetriever = nil  // Initialize to nil, set via initialize()
+    }
+
+    /// Initialize with ContextualRetriever for Knowledge Graph support
+    public func initialize(contextualRetriever: ContextualRetriever?) {
+        self.contextualRetriever = contextualRetriever
     }
 
     // MARK: - Context Retrieval
 
-    /// Retrieve and inject memory context for a query
+    /// Retrieve and inject memory + graph context for a query
     /// - Parameters:
     ///   - query: User query
     ///   - tier: Target model tier
     ///   - timeout: Timeout in seconds (default 0.05s = 50ms)
-    /// - Returns: Injection context with augmented system prompt
+    /// - Returns: Injection context with augmented system prompt + graph context
     public func retrieveContext(
         for query: String,
         tier: ModelTier,
@@ -84,39 +113,85 @@ public actor ContextInjectorImpl {
     ) async throws -> InjectionContext {
         let startTime = Date()
 
-        // Get tier budget
-        let budget = tierBudgets[tier] ?? 200
+        // Get tier budgets
+        let memoryBudget = tierBudgets[tier] ?? 200
+        let graphBudget = graphBudgets[tier] ?? 0
 
-        // Retrieve relevant memories with timeout
+        // Convert ModelTier to tier string for graph context
+        let tierString = tier.rawValue >= 3 ? "hot" : "cold"
+
+        // Retrieve both memory and graph context in parallel
+        async let memorySearch = vectorIndex.search(query: query, topK: 20, timeout: timeout)
+        async let graphSearch = contextualRetriever?.getContextForQuery(
+            query: query,
+            tier: tierString
+        )
+
         var searchResults: [SearchResult] = []
+        var graphContext: GraphContext? = nil
+
         do {
-            searchResults = try await vectorIndex.search(query: query, topK: 20, timeout: timeout)
+            (searchResults, graphContext) = try await (memorySearch, graphSearch)
         } catch {
-            // Timeout or error: return empty context
-            return InjectionContext(
-                augmentedSystemPrompt: "",
-                memoriesUsed: [],
-                tokensBudgeted: budget,
-                tokensUsed: 0,
-                retrievalTimeMs: Date().timeIntervalSince(startTime) * 1000
-            )
+            // Timeout or error on memory search: return minimal context
+            searchResults = []
         }
 
         // Format memories for tier
-        let formattedContext = formatMemoriesForTier(
+        let formattedMemoryContext = formatMemoriesForTier(
             memories: searchResults.map { $0.memory },
             tier: tier,
-            budget: budget
+            budget: memoryBudget
         )
+
+        // Filter graph context based on tier and verification status
+        var filteredGraphContext: GraphContext? = nil
+        var relationshipsInjected = 0
+        var entitiesFound: [String] = []
+        var verificationRequired = false
+
+        if let gc = graphContext, graphBudget > 0 {
+            filteredGraphContext = gc
+
+            // Collect entities and relationships based on tier
+            entitiesFound = gc.entities.map { $0.canonicalName }
+
+            // For Tier 1-2, exclude inferred relationships (verification required)
+            if tier == .tier1 || tier == .tier2 {
+                relationshipsInjected = gc.verifiedRelationships.count
+                verificationRequired = !gc.inferredRelationships.isEmpty
+            } else {
+                // Tier 3-4 include all relationships but flag inferred ones
+                relationshipsInjected = gc.relationships.count
+                verificationRequired = !gc.inferredRelationships.isEmpty
+            }
+        }
+
+        // Combine memory and graph context into unified prompt
+        var augmentedPrompt = formattedMemoryContext.text
+
+        if let gc = filteredGraphContext, !gc.formattedContext.isEmpty {
+            augmentedPrompt += "\n\n# Knowledge Graph Context\n"
+            augmentedPrompt += gc.formattedContext
+
+            // Add verification warning for inferred relationships if present
+            if verificationRequired && !gc.inferredRelationships.isEmpty {
+                augmentedPrompt += "\n⚠️ Note: Some relationships above are inferred and require user verification."
+            }
+        }
 
         let retrievalTime = Date().timeIntervalSince(startTime) * 1000
 
         return InjectionContext(
-            augmentedSystemPrompt: formattedContext.text,
-            memoriesUsed: formattedContext.memoryIds,
-            tokensBudgeted: budget,
-            tokensUsed: formattedContext.tokensUsed,
-            retrievalTimeMs: retrievalTime
+            augmentedSystemPrompt: augmentedPrompt,
+            memoriesUsed: formattedMemoryContext.memoryIds,
+            tokensBudgeted: memoryBudget,
+            tokensUsed: formattedMemoryContext.tokensUsed,
+            retrievalTimeMs: retrievalTime,
+            graphContext: filteredGraphContext,
+            entitiesFound: entitiesFound,
+            relationshipsInjected: relationshipsInjected,
+            verificationRequired: verificationRequired
         )
     }
 
