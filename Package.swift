@@ -87,7 +87,7 @@ let package = Package(
         ),
         .target(
             name: "Overlay",
-            dependencies: ["Models", "API", "Providers"],
+            dependencies: ["Models", "API", "Providers", "Memory"],
             path: "Sources/Overlay"
         ),
         .target(

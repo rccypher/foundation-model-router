@@ -393,17 +393,69 @@ public actor MemoryStore {
             t.foreignKey(["memoryId"], references: "memories", columns: ["id"], onDelete: .cascade)
         }
 
-        // Memory relations table
+        // Memory relations table (extended for Knowledge Graph Phase 2)
         try db.create(table: "memoryRelations", ifNotExists: true) { t in
             t.column("id", .text).primaryKey()
             t.column("memoryIdA", .text).notNull()
             t.column("memoryIdB", .text).notNull()
             t.column("relationType", .text)
             t.column("strength", .double)
+            t.column("metadata", .text) // JSON
+            t.column("confidence", .double).defaults(to: 1.0)
+            t.column("extractionMethod", .text).defaults(to: "manual")
+            t.column("isVerified", .boolean).defaults(to: false)
+            t.column("verificationStatus", .text).defaults(to: "pending")
+            t.column("tier", .text).defaults(to: "hot")
             t.column("createdAt", .integer)
+            t.column("updatedAt", .integer)
             t.foreignKey(["memoryIdA"], references: "memories", columns: ["id"], onDelete: .cascade)
             t.foreignKey(["memoryIdB"], references: "memories", columns: ["id"], onDelete: .cascade)
         }
+
+        // Indexes for memoryRelations
+        try db.create(index: "idx_relations_confidence", on: "memoryRelations", columns: ["confidence"], ifNotExists: true)
+        try db.create(index: "idx_relations_verified", on: "memoryRelations", columns: ["isVerified"], ifNotExists: true)
+        try db.create(index: "idx_relations_tier", on: "memoryRelations", columns: ["tier"], ifNotExists: true)
+
+        // Relationship verification audit trail (Knowledge Graph Phase 2)
+        try db.create(table: "relationshipVerifications", ifNotExists: true) { t in
+            t.column("id", .text).primaryKey()
+            t.column("relationshipId", .text).notNull()
+            t.column("userId", .text).notNull()
+            t.column("action", .text).notNull()
+            t.column("timestamp", .integer).notNull()
+            t.column("notes", .text)
+            t.column("beforeMetadata", .text) // JSON
+            t.column("afterMetadata", .text) // JSON
+            t.foreignKey(["relationshipId"], references: "memoryRelations", columns: ["id"], onDelete: .cascade)
+        }
+
+        // Indexes for relationshipVerifications
+        try db.create(index: "idx_verifications_relationship", on: "relationshipVerifications", columns: ["relationshipId"], ifNotExists: true)
+        try db.create(index: "idx_verifications_timestamp", on: "relationshipVerifications", columns: ["timestamp"], ifNotExists: true)
+
+        // Knowledge Graph Phase 4: Document Index table
+        try db.create(table: "documentIndex", ifNotExists: true) { t in
+            t.column("id", .text).primaryKey()
+            t.column("filePath", .text).notNull().unique()
+            t.column("fileName", .text).notNull()
+            t.column("fileType", .text).notNull()
+            t.column("platform", .text).notNull().defaults(to: "local_file")
+            t.column("title", .text).notNull()
+            t.column("summary", .text)
+            t.column("entities", .text).notNull() // JSON array
+            t.column("sections", .text).notNull() // JSON array
+            t.column("wordCount", .integer).notNull()
+            t.column("lastModified", .integer).notNull()
+            t.column("indexedAt", .integer).notNull()
+            t.column("tier", .text).notNull().defaults(to: "hot")
+            t.column("createdAt", .integer).notNull()
+        }
+
+        // Indexes for documentIndex
+        try db.create(index: "idx_documents_path", on: "documentIndex", columns: ["filePath"], ifNotExists: true)
+        try db.create(index: "idx_documents_platform", on: "documentIndex", columns: ["platform"], ifNotExists: true)
+        try db.create(index: "idx_documents_tier", on: "documentIndex", columns: ["tier"], ifNotExists: true)
 
         // Sessions table
         try db.create(table: "sessions", ifNotExists: true) { t in
@@ -474,6 +526,30 @@ public actor MemoryStore {
         try db.create(virtualTable: "memories_fts", ifNotExists: true, using: FTS5()) { t in
             t.column("content")
         }
+
+        // Knowledge Graph Phase 1: Entities table
+        try db.create(table: "entities", ifNotExists: true) { t in
+            t.column("id", .text).primaryKey()
+            t.column("canonicalName", .text).notNull()
+            t.column("aliases", .text).notNull() // JSON array
+            t.column("category", .text).notNull()
+            t.column("attributes", .text) // JSON
+            t.column("embedding", .blob) // Vector data
+            t.column("conflictFlags", .text) // JSON array
+            t.column("firstSeen", .integer).notNull()
+            t.column("lastSeen", .integer).notNull()
+            t.column("referenceCount", .integer).notNull().defaults(to: 0)
+            t.column("confidence", .double).notNull().defaults(to: 1.0)
+            t.column("tier", .text).notNull().defaults(to: "hot")
+            t.column("createdAt", .integer).notNull()
+            t.column("updatedAt", .integer).notNull()
+            t.column("verifiedAt", .integer)
+        }
+
+        // Indexes for entities
+        try db.create(index: "idx_entities_canonical", on: "entities", columns: ["canonicalName"], ifNotExists: true)
+        try db.create(index: "idx_entities_category", on: "entities", columns: ["category"], ifNotExists: true)
+        try db.create(index: "idx_entities_tier", on: "entities", columns: ["tier"], ifNotExists: true)
     }
 
     // MARK: - CRUD Operations (Memories)
@@ -671,6 +747,421 @@ public actor MemoryStore {
 
         try await db.write { db in
             try db.execute(sql: "DELETE FROM debugLogs WHERE timestamp < ?", arguments: [cutoffTimestamp])
+        }
+    }
+
+    // MARK: - Entity Operations (Knowledge Graph Phase 1)
+
+    /// Insert a new entity
+    public func insertEntity(_ entity: Entity) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            // Encode JSON fields
+            let aliasesJSON = try JSONEncoder().encode(entity.aliases)
+            let attributesJSON = try JSONEncoder().encode(entity.attributes)
+            let conflictFlagsJSON = try entity.conflictFlags.map { try JSONEncoder().encode($0) }
+
+            try db.execute(
+                sql: """
+                INSERT INTO entities
+                (id, canonicalName, aliases, category, attributes, embedding, conflictFlags,
+                 firstSeen, lastSeen, referenceCount, confidence, tier, createdAt, updatedAt, verifiedAt)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    entity.id,
+                    entity.canonicalName,
+                    aliasesJSON,
+                    entity.category.rawValue,
+                    attributesJSON,
+                    entity.embedding,
+                    conflictFlagsJSON.flatMap { $0 },
+                    entity.firstSeen,
+                    entity.lastSeen,
+                    entity.referenceCount,
+                    entity.confidence,
+                    entity.tier,
+                    entity.createdAt,
+                    entity.updatedAt,
+                    entity.verifiedAt
+                ]
+            )
+        }
+    }
+
+    /// Update an existing entity
+    public func updateEntity(_ entity: Entity) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            let aliasesJSON = try JSONEncoder().encode(entity.aliases)
+            let attributesJSON = try JSONEncoder().encode(entity.attributes)
+            let conflictFlagsJSON = try entity.conflictFlags.map { try JSONEncoder().encode($0) }
+
+            try db.execute(
+                sql: """
+                UPDATE entities SET
+                canonicalName = ?, aliases = ?, attributes = ?, embedding = ?,
+                conflictFlags = ?, lastSeen = ?, referenceCount = ?,
+                confidence = ?, tier = ?, updatedAt = ?, verifiedAt = ?
+                WHERE id = ?
+                """,
+                arguments: [
+                    entity.canonicalName,
+                    aliasesJSON,
+                    attributesJSON,
+                    entity.embedding,
+                    conflictFlagsJSON.flatMap { $0 },
+                    entity.lastSeen,
+                    entity.referenceCount,
+                    entity.confidence,
+                    entity.tier,
+                    entity.updatedAt,
+                    entity.verifiedAt,
+                    entity.id
+                ]
+            )
+        }
+    }
+
+    /// Get entity by ID
+    public func getEntity(id: String) async throws -> Entity? {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Entity.fetchOne(db, sql: "SELECT * FROM entities WHERE id = ?", arguments: [id])
+        }
+    }
+
+    /// Get entity by canonical name
+    public func getEntityByName(_ name: String, category: EntityCategory) async throws -> Entity? {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Entity.fetchOne(
+                db,
+                sql: "SELECT * FROM entities WHERE canonicalName = ? AND category = ?",
+                arguments: [name, category.rawValue]
+            )
+        }
+    }
+
+    /// Query entities by category
+    public func queryEntitiesByCategory(_ category: EntityCategory) async throws -> [Entity] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Entity.fetchAll(db, sql: "SELECT * FROM entities WHERE category = ? ORDER BY referenceCount DESC", arguments: [category.rawValue])
+        }
+    }
+
+    /// Get all entities
+    public func allEntities() async throws -> [Entity] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Entity.fetchAll(db)
+        }
+    }
+
+    /// Delete entity by ID
+    public func deleteEntity(id: String) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            try db.execute(sql: "DELETE FROM entities WHERE id = ?", arguments: [id])
+        }
+    }
+
+    /// Count total entities
+    public func countEntities() async throws -> Int {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM entities") ?? 0
+        }
+    }
+
+    // MARK: - Relationship Operations (Knowledge Graph Phase 2)
+
+    /// Insert a new relationship
+    public func insertRelationship(_ relationship: Relationship) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            let metadataJSON = try relationship.metadata.map { try JSONEncoder().encode($0) }
+
+            try db.execute(
+                sql: """
+                INSERT INTO memoryRelations
+                (id, memoryIdA, memoryIdB, relationType, strength, metadata, confidence,
+                 extractionMethod, isVerified, verificationStatus, tier, createdAt, updatedAt)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    relationship.id,
+                    relationship.fromEntityId,
+                    relationship.toEntityId,
+                    relationship.relationType.rawValue,
+                    relationship.strength,
+                    metadataJSON.flatMap { $0 },
+                    relationship.confidence,
+                    relationship.extractionMethod,
+                    relationship.isVerified ? 1 : 0,
+                    relationship.verificationStatus,
+                    relationship.tier,
+                    relationship.createdAt,
+                    relationship.updatedAt
+                ]
+            )
+        }
+    }
+
+    /// Update an existing relationship
+    public func updateRelationship(_ relationship: Relationship) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            let metadataJSON = try relationship.metadata.map { try JSONEncoder().encode($0) }
+
+            try db.execute(
+                sql: """
+                UPDATE memoryRelations SET
+                metadata = ?, confidence = ?, isVerified = ?, verificationStatus = ?,
+                tier = ?, updatedAt = ?
+                WHERE id = ?
+                """,
+                arguments: [
+                    metadataJSON.flatMap { $0 },
+                    relationship.confidence,
+                    relationship.isVerified ? 1 : 0,
+                    relationship.verificationStatus,
+                    relationship.tier,
+                    relationship.updatedAt,
+                    relationship.id
+                ]
+            )
+        }
+    }
+
+    /// Get relationship by ID
+    public func getRelationship(id: String) async throws -> Relationship? {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Relationship.fetchOne(db, sql: "SELECT * FROM memoryRelations WHERE id = ?", arguments: [id])
+        }
+    }
+
+    /// Get relationships for an entity
+    public func getRelationshipsForEntity(_ entityId: String, tier: String = "hot") async throws -> [Relationship] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Relationship.fetchAll(
+                db,
+                sql: "SELECT * FROM memoryRelations WHERE (memoryIdA = ? OR memoryIdB = ?) AND tier = ?",
+                arguments: [entityId, entityId, tier]
+            )
+        }
+    }
+
+    /// Delete relationship by ID
+    public func deleteRelationship(id: String) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            try db.execute(sql: "DELETE FROM memoryRelations WHERE id = ?", arguments: [id])
+        }
+    }
+
+    /// Insert relationship verification record
+    public func insertRelationshipVerification(_ verification: RelationshipVerification) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            try db.execute(
+                sql: """
+                INSERT INTO relationshipVerifications
+                (id, relationshipId, userId, action, timestamp, notes, beforeMetadata, afterMetadata)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    verification.id,
+                    verification.relationshipId,
+                    verification.userId,
+                    verification.action,
+                    verification.timestamp,
+                    verification.notes,
+                    verification.beforeMetadata,
+                    verification.afterMetadata
+                ]
+            )
+        }
+    }
+
+    /// Get verification history for a relationship
+    public func getRelationshipVerifications(relationshipId: String) async throws -> [RelationshipVerification] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try RelationshipVerification.fetchAll(
+                db,
+                sql: "SELECT * FROM relationshipVerifications WHERE relationshipId = ? ORDER BY timestamp DESC",
+                arguments: [relationshipId]
+            )
+        }
+    }
+
+    // MARK: - Document Index Operations (Knowledge Graph Phase 4)
+
+    // MARK: - Verification Query Operations (VerificationBrowser)
+
+    /// Get relationships that have not been verified
+    public func getUnverifiedRelationships(limit: Int = 50) async throws -> [Relationship] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Relationship.fetchAll(
+                db,
+                sql: """
+                SELECT * FROM memoryRelations
+                WHERE isVerified = 0 AND extractionMethod != 'user_defined'
+                ORDER BY createdAt DESC
+                LIMIT ?
+                """,
+                arguments: [limit]
+            )
+        }
+    }
+
+    /// Count unverified relationships
+    public func countUnverifiedRelationships() async throws -> Int {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Int.fetchOne(
+                db,
+                sql: """
+                SELECT COUNT(*) FROM memoryRelations
+                WHERE isVerified = 0 AND extractionMethod != 'user_defined'
+                """
+            ) ?? 0
+        }
+    }
+
+    /// Get recent verification actions
+    public func getRecentVerifications(limit: Int = 100) async throws -> [RelationshipVerification] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try RelationshipVerification.fetchAll(
+                db,
+                sql: """
+                SELECT * FROM relationshipVerifications
+                ORDER BY timestamp DESC
+                LIMIT ?
+                """,
+                arguments: [limit]
+            )
+        }
+    }
+
+    /// Get relationships by confidence range
+    public func getRelationshipsByConfidenceRange(
+        min: Double,
+        max: Double,
+        limit: Int = 50
+    ) async throws -> [Relationship] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Relationship.fetchAll(
+                db,
+                sql: """
+                SELECT * FROM memoryRelations
+                WHERE confidence >= ? AND confidence < ? AND isVerified = 0
+                ORDER BY confidence DESC
+                LIMIT ?
+                """,
+                arguments: [min, max, limit]
+            )
+        }
+    }
+
+    /// Get relationships by extraction method
+    public func getRelationshipsByExtractionMethod(
+        _ method: String,
+        limit: Int = 50
+    ) async throws -> [Relationship] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Relationship.fetchAll(
+                db,
+                sql: """
+                SELECT * FROM memoryRelations
+                WHERE extractionMethod = ? AND isVerified = 0
+                ORDER BY createdAt DESC
+                LIMIT ?
+                """,
+                arguments: [method, limit]
+            )
+        }
+    }
+
+    /// Insert a document index record
+    public func insertDocumentIndex(_ document: DocumentIndex) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            let entitiesJSON = try JSONEncoder().encode(document.entities)
+            let sectionsJSON = try JSONEncoder().encode(document.sections)
+
+            try db.execute(
+                sql: """
+                INSERT INTO documentIndex
+                (id, filePath, fileName, fileType, platform, title, summary, entities, sections,
+                 wordCount, lastModified, indexedAt, tier, createdAt)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    document.id,
+                    document.filePath,
+                    document.fileName,
+                    document.fileType,
+                    document.platform,
+                    document.title,
+                    document.summary,
+                    entitiesJSON,
+                    sectionsJSON,
+                    document.wordCount,
+                    document.lastModified,
+                    document.indexedAt,
+                    document.tier,
+                    document.createdAt
+                ]
+            )
+        }
+    }
+
+    /// Get document by file path
+    public func getDocumentIndex(filePath: String) async throws -> DocumentIndex? {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try DocumentIndex.fetchOne(db, sql: "SELECT * FROM documentIndex WHERE filePath = ?", arguments: [filePath])
+        }
+    }
+
+    /// Get documents by platform
+    public func getDocumentsByPlatform(_ platform: String) async throws -> [DocumentIndex] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try DocumentIndex.fetchAll(db, sql: "SELECT * FROM documentIndex WHERE platform = ?", arguments: [platform])
+        }
+    }
+
+    /// Get hot tier documents
+    public func getHotDocuments() async throws -> [DocumentIndex] {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try DocumentIndex.fetchAll(db, sql: "SELECT * FROM documentIndex WHERE tier = 'hot'")
+        }
+    }
+
+    /// Delete document index
+    public func deleteDocumentIndex(filePath: String) async throws {
+        let db = try getDatabase()
+        try await db.write { db in
+            try db.execute(sql: "DELETE FROM documentIndex WHERE filePath = ?", arguments: [filePath])
+        }
+    }
+
+    /// Count documents
+    public func countDocuments() async throws -> Int {
+        let db = try getDatabase()
+        return try await db.read { db in
+            try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM documentIndex") ?? 0
         }
     }
 }

@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 import Models
+@_exported import Memory
 
 /// Main chat overlay view
 public struct ChatOverlayView: View {
@@ -20,6 +21,10 @@ public struct ChatOverlayView: View {
     @State private var isProcessing: Bool = false
     @State private var showSettings: Bool = false
     @State private var showClearConfirmation: Bool = false
+    @State private var verificationBanner: VerificationBanner?
+    @State private var showVerificationBrowser = false
+    @State private var showVerificationSettings = false
+    private let verificationPrompt = InlineVerificationPrompt.shared
 
     // Callback for sending messages
     public var onSendMessage: ((String, SessionManager) async -> Void)?
@@ -58,6 +63,19 @@ public struct ChatOverlayView: View {
                 .padding(.top, 8)
             }
 
+            // Verification banner (if pending verifications exist)
+            if let banner = verificationBanner {
+                VerificationBannerView(
+                    banner: banner,
+                    onReviewTapped: { showVerificationBrowser = true },
+                    onQuickApprove: quickApproveVerification,
+                    onQuickReject: quickRejectVerification,
+                    onDismiss: { verificationBanner = nil }
+                )
+                .padding(.horizontal, 12)
+                .padding(.top, 8)
+            }
+
             // Message list
             messageListView
 
@@ -83,6 +101,32 @@ public struct ChatOverlayView: View {
         .sheet(isPresented: $showSettings) {
             SettingsPanel()
         }
+        .sheet(isPresented: $showVerificationBrowser) {
+            VerificationBrowserView()
+        }
+        .sheet(isPresented: $showVerificationSettings) {
+            VerificationSettingsView()
+        }        .task {
+            // Periodic verification check (every 5 minutes)
+            while !Task.isCancelled {
+                do {
+                    // Check for pending verifications
+                    if try await verificationPrompt.shouldShowPrompt() {
+                        let banner = try await verificationPrompt.generateBanner()
+                        await MainActor.run {
+                            verificationBanner = banner
+                        }
+                    }
+                    
+                    // Wait 5 minutes before next check
+                    try await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
+                } catch {
+                    // Task cancelled or error occurred
+                    break
+                }
+            }
+        }
+
     }
 
     // MARK: - Header View
@@ -94,6 +138,17 @@ public struct ChatOverlayView: View {
                 .foregroundColor(.primary)
 
             Spacer()
+
+            // Verification settings button
+            Button {
+                showVerificationSettings = true
+            } label: {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 14))
+                    .foregroundColor(.secondary)
+            }
+            .buttonStyle(.plain)
+            .help("Verification Settings")
 
             // Settings button
             Button {
@@ -307,6 +362,46 @@ public struct ChatOverlayView: View {
         formatter.timeStyle = .short
         return formatter.string(from: date)
     }
+
+    // MARK: - Verification Helpers
+
+    private func quickApproveVerification(_ relationshipId: String) {
+        Task {
+            do {
+                try await VerificationManager.shared.approveRelationship(
+                    id: relationshipId,
+                    note: "Quick approved from chat"
+                )
+                
+                // Refresh banner on main thread
+                let banner = try await verificationPrompt.generateBanner()
+                await MainActor.run {
+                    verificationBanner = banner
+                }
+            } catch {
+                print("Failed to approve relationship: \(error)")
+            }
+        }
+    }
+
+    private func quickRejectVerification(_ relationshipId: String) {
+        Task {
+            do {
+                try await VerificationManager.shared.rejectRelationship(
+                    id: relationshipId,
+                    note: "Quick rejected from chat"
+                )
+                
+                // Refresh banner on main thread
+                let banner = try await verificationPrompt.generateBanner()
+                await MainActor.run {
+                    verificationBanner = banner
+                }
+            } catch {
+                print("Failed to reject relationship: \(error)")
+            }
+        }
+    }
 }
 
 // MARK: - Message Row View
@@ -518,4 +613,5 @@ struct VisualEffectView: NSViewRepresentable {
         nsView.material = material
         nsView.blendingMode = blendingMode
     }
+
 }
