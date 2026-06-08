@@ -61,7 +61,7 @@ let package = Package(
         // Phase 2: Vector search and persistent storage
         // VecturaKit deferred to Phase 3 due to dependency issues
         // .package(url: "https://github.com/rryam/VecturaKit.git", exact: "1.0.0"),
-        .package(url: "https://github.com/groue/GRDB.swift.git", from: "6.0.0"),
+        .package(url: "https://github.com/groue/GRDB.swift.git", from: "7.11.0"),
         // SQLCipher integrated via GRDB
     ],
     targets: [
